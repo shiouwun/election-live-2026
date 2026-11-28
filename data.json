@@ -1,17 +1,17 @@
 {
-  "timestamp": "17:43:21",
+  "timestamp": "17:44:14",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 447,
-  "totalVotes": 5591921,
+  "openedPrecincts": 479,
+  "totalVotes": 5611478,
   "cities": [
     {
       "id": "台北市",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 18,
+      "openedPrecincts": 19,
       "candidates": [
         {
           "id": "台北市-1",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 76,
+      "openedPrecincts": 81,
       "candidates": [
         {
           "id": "新北市-1",
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 559408,
+          "votes": 561073,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 542467,
+          "votes": 543472,
           "isLeading": false
         }
       ]
@@ -65,7 +65,7 @@
       "name": "桃園市",
       "category": "six",
       "totalPrecincts": 1479,
-      "openedPrecincts": 18,
+      "openedPrecincts": 19,
       "candidates": [
         {
           "id": "桃園市-1",
@@ -100,7 +100,7 @@
           "name": "何欣純",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 379901,
+          "votes": 383551,
           "isLeading": true
         },
         {
@@ -109,7 +109,7 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 360441,
+          "votes": 364112,
           "isLeading": false
         }
       ]
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 123,
+      "openedPrecincts": 131,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 97,
+      "openedPrecincts": 109,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -176,21 +176,21 @@
       "openedPrecincts": 8,
       "candidates": [
         {
+          "id": "基隆市-1",
+          "no": "1",
+          "name": "謝國樑",
+          "party": "國民黨",
+          "color": "kmt",
+          "votes": 40561,
+          "isLeading": true
+        },
+        {
           "id": "基隆市-2",
           "no": "2",
           "name": "童子瑋",
           "party": "民進黨",
           "color": "dpp",
           "votes": 38934,
-          "isLeading": true
-        },
-        {
-          "id": "基隆市-1",
-          "no": "1",
-          "name": "謝國樑",
-          "party": "國民黨",
-          "color": "kmt",
-          "votes": 38142,
           "isLeading": false
         }
       ]
@@ -308,7 +308,7 @@
       "name": "南投縣",
       "category": "battle",
       "totalPrecincts": 496,
-      "openedPrecincts": 10,
+      "openedPrecincts": 11,
       "candidates": [
         {
           "id": "南投縣-1",
@@ -335,7 +335,7 @@
       "name": "雲林縣",
       "category": "battle",
       "totalPrecincts": 638,
-      "openedPrecincts": 4,
+      "openedPrecincts": 5,
       "candidates": [
         {
           "id": "雲林縣-2",
@@ -389,7 +389,7 @@
       "name": "嘉義縣",
       "category": "battle",
       "totalPrecincts": 540,
-      "openedPrecincts": 7,
+      "openedPrecincts": 10,
       "candidates": [
         {
           "id": "嘉義縣-1",
@@ -487,7 +487,7 @@
           "name": "張峻",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 16280,
+          "votes": 17363,
           "isLeading": false
         },
         {
@@ -496,7 +496,7 @@
           "name": "魏嘉賢",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 12005,
+          "votes": 13053,
           "isLeading": false
         }
       ]
@@ -514,7 +514,7 @@
           "name": "吳秀華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 24706,
+          "votes": 27794,
           "isLeading": true
         },
         {
@@ -523,7 +523,7 @@
           "name": "陳瑩",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 15077,
+          "votes": 17005,
           "isLeading": false
         }
       ]
