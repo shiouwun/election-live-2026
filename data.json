@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:08:38",
+  "timestamp": "17:09:31",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 38,
-  "totalVotes": 4612730,
+  "openedPrecincts": 39,
+  "totalVotes": 4643147,
   "cities": [
     {
       "id": "台北市",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 9,
+      "openedPrecincts": 10,
       "candidates": [
         {
           "id": "新北市-1",
@@ -154,7 +154,7 @@
           "name": "賴瑞隆",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 310128,
+          "votes": 322312,
           "isLeading": true
         },
         {
@@ -163,7 +163,7 @@
           "name": "柯志恩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 276712,
+          "votes": 284519,
           "isLeading": false
         }
       ]
@@ -178,19 +178,19 @@
         {
           "id": "基隆市-1",
           "no": "1",
-          "name": "謝國樑",
-          "party": "國民黨",
-          "color": "kmt",
-          "votes": 22985,
+          "name": "童子瑋",
+          "party": "民進黨",
+          "color": "dpp",
+          "votes": 23427,
           "isLeading": true
         },
         {
           "id": "基隆市-2",
           "no": "2",
-          "name": "童子瑋",
-          "party": "民進黨",
-          "color": "dpp",
-          "votes": 21267,
+          "name": "謝國樑",
+          "party": "國民黨",
+          "color": "kmt",
+          "votes": 23107,
           "isLeading": false
         }
       ]
@@ -392,21 +392,21 @@
       "openedPrecincts": 2,
       "candidates": [
         {
+          "id": "嘉義縣-2",
+          "no": "2",
+          "name": "吳品叡",
+          "party": "無黨籍",
+          "color": "ind",
+          "votes": 29946,
+          "isLeading": true
+        },
+        {
           "id": "嘉義縣-1",
           "no": "1",
           "name": "蔡易餘",
           "party": "民進黨",
           "color": "dpp",
           "votes": 28090,
-          "isLeading": true
-        },
-        {
-          "id": "嘉義縣-2",
-          "no": "2",
-          "name": "吳品叡",
-          "party": "無黨籍",
-          "color": "ind",
-          "votes": 21802,
           "isLeading": false
         }
       ]
