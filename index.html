@@ -63,8 +63,32 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white">
 
+  <!-- 密碼安全鎖定遮罩 (Security Lock Modal) -->
+  <div id="lockModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="w-16 h-16 bg-sky-500/10 border border-sky-500/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+        🔒
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">2026 九合一開票即時戰情室</h2>
+      <p class="text-slate-400 text-sm mb-6">本系統為內部專屬戰情儀表板，請驗證通行金鑰解鎖。</p>
+      
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div class="relative">
+          <input type="password" id="passwordInput" placeholder="請輸入通行金鑰..." 
+            autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"
+            class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-center text-lg text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
+        </div>
+        <div id="authError" class="text-rose-400 text-sm hidden font-medium">⚠️ 密碼錯誤，請重新確認！</div>
+        <button type="submit" 
+          class="w-full py-3 px-4 bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-white font-semibold rounded-xl transition duration-150 shadow-lg shadow-sky-600/30">
+          立即驗證並解鎖儀表板
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- 主儀表板內容 (Main App) -->
-  <div id="app" class="flex-1 flex flex-col opacity-100">
+  <div id="app" class="flex-1 flex flex-col opacity-0 transition-opacity duration-300">
     
     <!-- 頂部導航列 (Top Nav) -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-md">
@@ -285,25 +309,74 @@
       return num.toLocaleString('en-US');
     }
 
-    // 密碼驗證 (已全域免密碼開放，直接進入)
+    // === 安全認證防護模組 (多環境相容強化版) ===
+    function getParamKey() {
+      try {
+        const searchParams = new URLSearchParams(window.location.search);
+        let k = searchParams.get('key') || searchParams.get('pwd') || searchParams.get('pass') || searchParams.get('token');
+        if (!k && window.location.hash) {
+          const hashStr = window.location.hash.replace(/^#/, '');
+          const hashParams = new URLSearchParams(hashStr);
+          k = hashParams.get('key') || hashParams.get('pwd') || hashParams.get('pass') || hashParams.get('token');
+        }
+        if (k) {
+          return k.replace(/\/+$/, '').trim();
+        }
+      } catch (e) {
+        console.warn('getParamKey error', e);
+      }
+      return null;
+    }
+
     function checkAuthentication() {
-      unlockDashboard();
-      return true;
+      const urlKey = getParamKey();
+      let savedKey = null;
+      try {
+        savedKey = localStorage.getItem('election_auth_key');
+        if (savedKey) savedKey = savedKey.trim();
+      } catch (e) {}
+
+      if (urlKey === AUTH_KEY || savedKey === AUTH_KEY) {
+        unlockDashboard(urlKey || savedKey);
+        return true;
+      }
+
+      if (urlKey && urlKey !== AUTH_KEY) {
+        const errEl = document.getElementById('authError');
+        if (errEl) errEl.classList.remove('hidden');
+      }
+
+      const modal = document.getElementById('lockModal');
+      if (modal) modal.style.display = 'flex';
+      return false;
     }
 
     function handleAuthSubmit(e) {
       if (e) e.preventDefault();
-      unlockDashboard();
+      const inputEl = document.getElementById('passwordInput');
+      const input = inputEl ? inputEl.value.trim() : '';
+      if (input === AUTH_KEY) {
+        unlockDashboard(input);
+      } else {
+        const errEl = document.getElementById('authError');
+        if (errEl) errEl.classList.remove('hidden');
+      }
     }
 
-    function unlockDashboard() {
+    function unlockDashboard(key) {
+      try {
+        if (key) localStorage.setItem('election_auth_key', key);
+      } catch (e) {}
+
       const modal = document.getElementById('lockModal');
-      if (modal) modal.classList.add('hidden');
+      if (modal) modal.style.display = 'none';
+
       const app = document.getElementById('app');
       if (app) {
         app.classList.remove('opacity-0');
         app.classList.add('opacity-100');
       }
+
       fetchLiveUpdates(true);
       startLiveEngines();
     }
@@ -673,8 +746,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      fetchLiveUpdates(true);
-      startLiveEngines();
+      checkAuthentication();
     });
   
     // === 歷次對比與全台議員擴充模組 ===
