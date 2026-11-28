@@ -139,10 +139,10 @@
 
           <!-- 全國已開票所數 -->
           <div class="p-2">
-            <div class="text-xs text-slate-400 mb-1">全國已開票所估算</div>
+            <div class="text-xs text-slate-400 mb-1">全國已開票所統計</div>
             <div class="flex items-baseline justify-center sm:justify-start gap-1">
               <span id="globalPrecinctsCount" class="text-xl sm:text-2xl font-bold font-mono text-white tabular">0</span>
-              <span class="text-xs text-slate-400 font-mono">/ 17,649 所</span>
+              <span id="globalPrecinctsTotal" class="text-xs text-slate-400 font-mono">/ 18,248 所</span>
             </div>
             <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
               <div id="globalPrecinctsBar" class="bg-sky-500 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
@@ -432,11 +432,14 @@
         totalEl.innerText = formatNumber(electionData.totalVotes);
       }
 
-      // 開票所估算 (若回傳為0，依已開票數估算已開所數)
-      const opened = electionData.openedPrecincts || 0;
+      // 全國開票所統計
+      const totalPrecincts = electionData.totalPrecincts || 18248;
+      const opened = Math.min(totalPrecincts, electionData.openedPrecincts || 0);
       document.getElementById('globalPrecinctsCount').innerText = formatNumber(opened);
-      const pct = ((opened / (electionData.totalPrecincts || 17649)) * 100).toFixed(1);
-      document.getElementById('globalPrecinctsBar').style.width = `${pct}%`;
+      const totalPrecinctsEl = document.getElementById('globalPrecinctsTotal');
+      if (totalPrecinctsEl) totalPrecinctsEl.innerText = `/ ${formatNumber(totalPrecincts)} 所`;
+      const pct = totalPrecincts > 0 ? ((opened / totalPrecincts) * 100).toFixed(1) : '0.0';
+      document.getElementById('globalPrecinctsBar').style.width = `${Math.min(100, pct)}%`;
       document.getElementById('globalPrecinctsPct').innerText = `${pct}%`;
 
       document.getElementById('lastUpdateText').innerText = electionData.timestamp;
