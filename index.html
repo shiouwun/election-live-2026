@@ -5,7 +5,379 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>2026 九合一選舉即時開票動態儀表板 ‧ 全台368鄉鎮市區開票明細</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%3E<text y=%2226%22 font-size=%2224%22>🗳️</text></svg>">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com">
+    // === 歷史對比與議員擴充模組 ===
+    let historyData = null;
+    let councilData = null;
+    let expandedCouncilCities = {};
+    let councilSearchQuery = '';
+
+    async function fetchHistoryData() {
+      if (!historyData) {
+        try {
+          const res = await fetch(`history_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            historyData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchHistoryData error", e);
+        }
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyContainer');
+      if (!container || !historyData) return;
+
+      const m22 = historyData.mayoral["2022"];
+      const m26 = historyData.mayoral["2026"];
+      const c22 = historyData.council["2022"];
+      const c26 = historyData.council["2026"];
+
+      const partyStyles = {
+        "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵" },
+        "民進黨": { border: "border-emerald-800/40", bg: "bg-emerald-950/40", text: "text-emerald-400", bar: "bg-emerald-500", icon: "🟢" },
+        "無黨籍": { border: "border-purple-800/40", bg: "bg-purple-950/40", text: "text-purple-400", bar: "bg-purple-500", icon: "🟣" },
+        "民眾黨": { border: "border-cyan-800/40", bg: "bg-cyan-950/40", text: "text-cyan-400", bar: "bg-cyan-500", icon: "⚪" },
+        "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡" },
+      };
+
+      let html = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🏛️</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市長選舉歷次得票消長</h2>
+                <p class="text-xs text-slate-400">總票數由 2022 年 1,149 萬票成長至 2026 年 1,253 萬票 (+104 萬票)</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800/50 rounded-full font-mono self-start sm:self-auto">中選會官方統計</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      m26.parties.forEach(p26 => {
+        const p22 = m22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
+        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
+        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
+              <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
+                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
+                <div class="text-slate-400 font-mono mb-1">2022 上屆成效</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+                <div class="text-sky-400 font-mono mb-1">2026 本屆實況</div>
+                <div class="text-sm sm:text-base font-bold text-white font-mono">${p26.seats} 席 ‧ ${p26.percent}%</div>
+                <div class="text-[11px] ${sty.text} font-mono font-bold">${formatNumber(p26.votes)} 票</div>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span>2022: ${p22.percent}%</span>
+                <span>2026: ${p26.percent}%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                <div class="${sty.bar} h-full transition-all duration-700" style="width: ${p26.percent}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🗳️</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市議員席次與政黨得票消長（共 919 席）</h2>
+                <p class="text-xs text-slate-400">總票數由 2022 年 1,140 萬票成長至 2026 年 1,243 萬票，基層民意全面洗牌</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-sky-950 text-sky-400 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">221 個選區匯總</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      c26.parties.forEach(p26 => {
+        const p22 = c22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
+        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
+        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
+              <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
+                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
+                <div class="text-slate-400 font-mono mb-1">2022 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+                <div class="text-sky-400 font-mono mb-1">2026 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-white font-mono">${p26.seats} 席 ‧ ${p26.percent}%</div>
+                <div class="text-[11px] ${sty.text} font-mono font-bold">${formatNumber(p26.votes)} 票</div>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span>2022: ${p22.percent}%</span>
+                <span>2026: ${p26.percent}%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                <div class="${sty.bar} h-full transition-all duration-700" style="width: ${p26.percent}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    async function fetchCouncilData() {
+      if (!councilData) {
+        try {
+          const res = await fetch(`council_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            councilData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchCouncilData error", e);
+        }
+      }
+      renderCouncil();
+    }
+
+    function handleCouncilSearch(val) {
+      councilSearchQuery = val.trim().toLowerCase();
+      renderCouncil();
+    }
+
+    function toggleCouncilCity(cityCode) {
+      expandedCouncilCities[cityCode] = !expandedCouncilCities[cityCode];
+      const panel = document.getElementById(`council-panel-${cityCode}`);
+      const arrow = document.getElementById(`council-arrow-${cityCode}`);
+      if (panel) {
+        if (expandedCouncilCities[cityCode]) {
+          panel.classList.remove('hidden');
+          if (arrow) arrow.innerText = "▲ 收起各選區";
+        } else {
+          panel.classList.add('hidden');
+          if (arrow) arrow.innerText = "▼ 展開各選區名單";
+        }
+      }
+    }
+
+    function renderCouncil() {
+      const container = document.getElementById('councilContainer');
+      if (!container || !councilData) return;
+
+      const partyStyles = {
+        "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵", badge: "bg-blue-950 text-blue-400 border border-blue-800/40" },
+        "民進黨": { border: "border-emerald-800/40", bg: "bg-emerald-950/40", text: "text-emerald-400", bar: "bg-emerald-500", icon: "🟢", badge: "bg-emerald-950 text-emerald-400 border border-emerald-800/40" },
+        "無黨籍": { border: "border-purple-800/40", bg: "bg-purple-950/40", text: "text-purple-400", bar: "bg-purple-500", icon: "🟣", badge: "bg-purple-950 text-purple-400 border border-purple-800/40" },
+        "民眾黨": { border: "border-cyan-800/40", bg: "bg-cyan-950/40", text: "text-cyan-400", bar: "bg-cyan-500", icon: "⚪", badge: "bg-cyan-950 text-cyan-400 border border-cyan-800/40" },
+        "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡", badge: "bg-amber-950 text-amber-400 border border-amber-800/40" },
+      };
+
+      let html = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">2026 全國縣市議員政黨席次總榜（共 ${councilData.totalSeats} 席）</h2>
+                <p class="text-xs text-slate-400">全國 22 縣市議會 ‧ 221 個選區開票全數底定 ‧ 累計 ${formatNumber(councilData.totalVotes)} 票</p>
+              </div>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <input type="text" oninput="handleCouncilSearch(this.value)" value="${councilSearchQuery}" placeholder="🔍 搜尋縣市、議員或選區..." 
+                class="w-full px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+      `;
+
+      councilData.nationSummary.slice(0, 5).forEach(p => {
+        const sty = partyStyles[p.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+              <span class="font-bold flex items-center gap-1">${sty.icon} ${p.party}</span>
+              <span class="text-[11px] font-mono font-bold ${sty.text}">${p.seats} 席</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold font-mono text-white">${formatNumber(p.votes)}</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="${sty.bar} h-full rounded-full" style="width: ${Math.min(100, p.percent * 2)}%"></div>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 font-mono mt-1 flex justify-between">
+              <span>得票率</span>
+              <span class="${sty.text} font-bold">${p.percent}%</span>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <div class="space-y-4">
+      `;
+
+      const filteredCities = councilData.cities.filter(city => {
+        if (!councilSearchQuery) return true;
+        const matchCity = city.name.toLowerCase().includes(councilSearchQuery);
+        const matchRace = city.districts.some(r => 
+          r.name.toLowerCase().includes(councilSearchQuery) || 
+          r.area.toLowerCase().includes(councilSearchQuery) ||
+          r.candidates.some(cand => cand.name.toLowerCase().includes(councilSearchQuery))
+        );
+        return matchCity || matchRace;
+      });
+
+      filteredCities.forEach(city => {
+        const isExpanded = !!(expandedCouncilCities[city.code] || councilSearchQuery);
+        html += `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg font-bold text-white">${city.name}議會</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/50 font-mono">
+                  應選 ${city.totalSeats} 席
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">共 ${city.districtsCount} 個選區</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+        `;
+
+        city.partySeats.forEach(ps => {
+          const sty = partyStyles[ps.party] || { badge: "bg-slate-800 text-slate-300" };
+          html += `
+            <span class="text-[11px] px-2 py-0.5 rounded-md font-mono ${sty.badge}">
+              ${ps.party} ${ps.seats}
+            </span>
+          `;
+        });
+
+        html += `
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <button onclick="toggleCouncilCity('${city.code}')" class="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-700 text-sky-400 hover:text-sky-300 rounded-xl text-xs font-semibold flex items-center justify-between border border-slate-700/60 transition">
+                <span class="flex items-center gap-1.5">
+                  <span>📋</span>
+                  <span>查看 ${city.name} 各選區當選名單與得票（${city.districtsCount} 個選舉區）</span>
+                </span>
+                <span id="council-arrow-${city.code}" class="font-mono text-slate-400">${isExpanded ? '▲ 收起各選區' : '▼ 展開各選區名單'}</span>
+              </button>
+
+              <div id="council-panel-${city.code}" class="${isExpanded ? '' : 'hidden'} mt-3 space-y-3">
+        `;
+
+        city.districts.forEach(race => {
+          if (councilSearchQuery) {
+            const matchR = race.name.toLowerCase().includes(councilSearchQuery) || 
+                           race.area.toLowerCase().includes(councilSearchQuery) ||
+                           race.candidates.some(c => c.name.toLowerCase().includes(councilSearchQuery));
+            if (!matchR && !city.name.toLowerCase().includes(councilSearchQuery)) return;
+          }
+
+          html += `
+            <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-850 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-white">${race.name}</span>
+                  <span class="text-[11px] text-slate-400">（${race.area}）</span>
+                  <span class="text-[10px] px-1.5 py-0.2 bg-slate-800 text-amber-300 rounded font-mono">應選 ${race.quota} 席</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-mono">開票完成 100%</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+          `;
+
+          race.candidates.forEach(cand => {
+            const isElected = cand.isElected;
+            const sty = partyStyles[cand.party] || { badge: "bg-slate-800 text-slate-300", text: "text-slate-300" };
+            html += `
+              <div class="flex items-center justify-between p-2 rounded-lg ${isElected ? 'bg-slate-900/90 border border-emerald-500/30' : 'bg-slate-900/40 border border-slate-850'}">
+                <div class="flex items-center gap-1.5 truncate mr-2">
+                  <span class="text-[11px] font-mono text-slate-500 w-4">${cand.no}</span>
+                  <span class="text-xs font-bold ${isElected ? 'text-white' : 'text-slate-300'} truncate">${cand.name}</span>
+                  <span class="text-[10px] px-1 py-0.2 rounded ${sty.badge} font-mono shrink-0">${cand.party}</span>
+                  ${isElected ? '<span class="text-[10px] px-1 py-0.2 bg-emerald-950 text-emerald-400 border border-emerald-800/40 rounded shrink-0 font-bold">當選</span>' : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-mono font-bold ${isElected ? 'text-emerald-400' : 'text-slate-400'}">${formatNumber(cand.votes)}</div>
+                  <div class="text-[10px] font-mono text-slate-500">${cand.percent}%</div>
+                </div>
+              </div>
+            `;
+          });
+
+          html += `
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+              </div>
+            </div>
+
+          </div>
+        `;
+      });
+
+      html += `
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+  </script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -24,6 +396,378 @@
         }
       }
     }
+  
+    // === 歷史對比與議員擴充模組 ===
+    let historyData = null;
+    let councilData = null;
+    let expandedCouncilCities = {};
+    let councilSearchQuery = '';
+
+    async function fetchHistoryData() {
+      if (!historyData) {
+        try {
+          const res = await fetch(`history_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            historyData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchHistoryData error", e);
+        }
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyContainer');
+      if (!container || !historyData) return;
+
+      const m22 = historyData.mayoral["2022"];
+      const m26 = historyData.mayoral["2026"];
+      const c22 = historyData.council["2022"];
+      const c26 = historyData.council["2026"];
+
+      const partyStyles = {
+        "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵" },
+        "民進黨": { border: "border-emerald-800/40", bg: "bg-emerald-950/40", text: "text-emerald-400", bar: "bg-emerald-500", icon: "🟢" },
+        "無黨籍": { border: "border-purple-800/40", bg: "bg-purple-950/40", text: "text-purple-400", bar: "bg-purple-500", icon: "🟣" },
+        "民眾黨": { border: "border-cyan-800/40", bg: "bg-cyan-950/40", text: "text-cyan-400", bar: "bg-cyan-500", icon: "⚪" },
+        "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡" },
+      };
+
+      let html = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🏛️</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市長選舉歷次得票消長</h2>
+                <p class="text-xs text-slate-400">總票數由 2022 年 1,149 萬票成長至 2026 年 1,253 萬票 (+104 萬票)</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800/50 rounded-full font-mono self-start sm:self-auto">中選會官方統計</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      m26.parties.forEach(p26 => {
+        const p22 = m22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
+        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
+        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
+              <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
+                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
+                <div class="text-slate-400 font-mono mb-1">2022 上屆成效</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+                <div class="text-sky-400 font-mono mb-1">2026 本屆實況</div>
+                <div class="text-sm sm:text-base font-bold text-white font-mono">${p26.seats} 席 ‧ ${p26.percent}%</div>
+                <div class="text-[11px] ${sty.text} font-mono font-bold">${formatNumber(p26.votes)} 票</div>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span>2022: ${p22.percent}%</span>
+                <span>2026: ${p26.percent}%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                <div class="${sty.bar} h-full transition-all duration-700" style="width: ${p26.percent}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🗳️</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市議員席次與政黨得票消長（共 919 席）</h2>
+                <p class="text-xs text-slate-400">總票數由 2022 年 1,140 萬票成長至 2026 年 1,243 萬票，基層民意全面洗牌</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-sky-950 text-sky-400 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">221 個選區匯總</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      c26.parties.forEach(p26 => {
+        const p22 = c22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
+        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
+        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
+              <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
+                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
+                <div class="text-slate-400 font-mono mb-1">2022 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+                <div class="text-sky-400 font-mono mb-1">2026 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-white font-mono">${p26.seats} 席 ‧ ${p26.percent}%</div>
+                <div class="text-[11px] ${sty.text} font-mono font-bold">${formatNumber(p26.votes)} 票</div>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span>2022: ${p22.percent}%</span>
+                <span>2026: ${p26.percent}%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                <div class="${sty.bar} h-full transition-all duration-700" style="width: ${p26.percent}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    async function fetchCouncilData() {
+      if (!councilData) {
+        try {
+          const res = await fetch(`council_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            councilData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchCouncilData error", e);
+        }
+      }
+      renderCouncil();
+    }
+
+    function handleCouncilSearch(val) {
+      councilSearchQuery = val.trim().toLowerCase();
+      renderCouncil();
+    }
+
+    function toggleCouncilCity(cityCode) {
+      expandedCouncilCities[cityCode] = !expandedCouncilCities[cityCode];
+      const panel = document.getElementById(`council-panel-${cityCode}`);
+      const arrow = document.getElementById(`council-arrow-${cityCode}`);
+      if (panel) {
+        if (expandedCouncilCities[cityCode]) {
+          panel.classList.remove('hidden');
+          if (arrow) arrow.innerText = "▲ 收起各選區";
+        } else {
+          panel.classList.add('hidden');
+          if (arrow) arrow.innerText = "▼ 展開各選區名單";
+        }
+      }
+    }
+
+    function renderCouncil() {
+      const container = document.getElementById('councilContainer');
+      if (!container || !councilData) return;
+
+      const partyStyles = {
+        "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵", badge: "bg-blue-950 text-blue-400 border border-blue-800/40" },
+        "民進黨": { border: "border-emerald-800/40", bg: "bg-emerald-950/40", text: "text-emerald-400", bar: "bg-emerald-500", icon: "🟢", badge: "bg-emerald-950 text-emerald-400 border border-emerald-800/40" },
+        "無黨籍": { border: "border-purple-800/40", bg: "bg-purple-950/40", text: "text-purple-400", bar: "bg-purple-500", icon: "🟣", badge: "bg-purple-950 text-purple-400 border border-purple-800/40" },
+        "民眾黨": { border: "border-cyan-800/40", bg: "bg-cyan-950/40", text: "text-cyan-400", bar: "bg-cyan-500", icon: "⚪", badge: "bg-cyan-950 text-cyan-400 border border-cyan-800/40" },
+        "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡", badge: "bg-amber-950 text-amber-400 border border-amber-800/40" },
+      };
+
+      let html = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">2026 全國縣市議員政黨席次總榜（共 ${councilData.totalSeats} 席）</h2>
+                <p class="text-xs text-slate-400">全國 22 縣市議會 ‧ 221 個選區開票全數底定 ‧ 累計 ${formatNumber(councilData.totalVotes)} 票</p>
+              </div>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <input type="text" oninput="handleCouncilSearch(this.value)" value="${councilSearchQuery}" placeholder="🔍 搜尋縣市、議員或選區..." 
+                class="w-full px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+      `;
+
+      councilData.nationSummary.slice(0, 5).forEach(p => {
+        const sty = partyStyles[p.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+              <span class="font-bold flex items-center gap-1">${sty.icon} ${p.party}</span>
+              <span class="text-[11px] font-mono font-bold ${sty.text}">${p.seats} 席</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold font-mono text-white">${formatNumber(p.votes)}</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="${sty.bar} h-full rounded-full" style="width: ${Math.min(100, p.percent * 2)}%"></div>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 font-mono mt-1 flex justify-between">
+              <span>得票率</span>
+              <span class="${sty.text} font-bold">${p.percent}%</span>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <div class="space-y-4">
+      `;
+
+      const filteredCities = councilData.cities.filter(city => {
+        if (!councilSearchQuery) return true;
+        const matchCity = city.name.toLowerCase().includes(councilSearchQuery);
+        const matchRace = city.districts.some(r => 
+          r.name.toLowerCase().includes(councilSearchQuery) || 
+          r.area.toLowerCase().includes(councilSearchQuery) ||
+          r.candidates.some(cand => cand.name.toLowerCase().includes(councilSearchQuery))
+        );
+        return matchCity || matchRace;
+      });
+
+      filteredCities.forEach(city => {
+        const isExpanded = !!(expandedCouncilCities[city.code] || councilSearchQuery);
+        html += `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg font-bold text-white">${city.name}議會</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/50 font-mono">
+                  應選 ${city.totalSeats} 席
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">共 ${city.districtsCount} 個選區</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+        `;
+
+        city.partySeats.forEach(ps => {
+          const sty = partyStyles[ps.party] || { badge: "bg-slate-800 text-slate-300" };
+          html += `
+            <span class="text-[11px] px-2 py-0.5 rounded-md font-mono ${sty.badge}">
+              ${ps.party} ${ps.seats}
+            </span>
+          `;
+        });
+
+        html += `
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <button onclick="toggleCouncilCity('${city.code}')" class="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-700 text-sky-400 hover:text-sky-300 rounded-xl text-xs font-semibold flex items-center justify-between border border-slate-700/60 transition">
+                <span class="flex items-center gap-1.5">
+                  <span>📋</span>
+                  <span>查看 ${city.name} 各選區當選名單與得票（${city.districtsCount} 個選舉區）</span>
+                </span>
+                <span id="council-arrow-${city.code}" class="font-mono text-slate-400">${isExpanded ? '▲ 收起各選區' : '▼ 展開各選區名單'}</span>
+              </button>
+
+              <div id="council-panel-${city.code}" class="${isExpanded ? '' : 'hidden'} mt-3 space-y-3">
+        `;
+
+        city.districts.forEach(race => {
+          if (councilSearchQuery) {
+            const matchR = race.name.toLowerCase().includes(councilSearchQuery) || 
+                           race.area.toLowerCase().includes(councilSearchQuery) ||
+                           race.candidates.some(c => c.name.toLowerCase().includes(councilSearchQuery));
+            if (!matchR && !city.name.toLowerCase().includes(councilSearchQuery)) return;
+          }
+
+          html += `
+            <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-850 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-white">${race.name}</span>
+                  <span class="text-[11px] text-slate-400">（${race.area}）</span>
+                  <span class="text-[10px] px-1.5 py-0.2 bg-slate-800 text-amber-300 rounded font-mono">應選 ${race.quota} 席</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-mono">開票完成 100%</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+          `;
+
+          race.candidates.forEach(cand => {
+            const isElected = cand.isElected;
+            const sty = partyStyles[cand.party] || { badge: "bg-slate-800 text-slate-300", text: "text-slate-300" };
+            html += `
+              <div class="flex items-center justify-between p-2 rounded-lg ${isElected ? 'bg-slate-900/90 border border-emerald-500/30' : 'bg-slate-900/40 border border-slate-850'}">
+                <div class="flex items-center gap-1.5 truncate mr-2">
+                  <span class="text-[11px] font-mono text-slate-500 w-4">${cand.no}</span>
+                  <span class="text-xs font-bold ${isElected ? 'text-white' : 'text-slate-300'} truncate">${cand.name}</span>
+                  <span class="text-[10px] px-1 py-0.2 rounded ${sty.badge} font-mono shrink-0">${cand.party}</span>
+                  ${isElected ? '<span class="text-[10px] px-1 py-0.2 bg-emerald-950 text-emerald-400 border border-emerald-800/40 rounded shrink-0 font-bold">當選</span>' : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-mono font-bold ${isElected ? 'text-emerald-400' : 'text-slate-400'}">${formatNumber(cand.votes)}</div>
+                  <div class="text-[10px] font-mono text-slate-500">${cand.percent}%</div>
+                </div>
+              </div>
+            `;
+          });
+
+          html += `
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+              </div>
+            </div>
+
+          </div>
+        `;
+      });
+
+      html += `
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
   </script>
   <style>
     .tabular { font-variant-numeric: tabular-nums; }
@@ -217,7 +961,15 @@
           </button>
           <button onclick="setFilter('map')" id="tab-map" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5 whitespace-nowrap">
             <span>🎨 全台政黨版圖</span>
-            <span class="text-[10px] px-1.5 py-0.2 bg-purple-900/60 text-purple-300 rounded-full font-mono border border-purple-700/40">NEW</span>
+            <span class="text-[10px] px-1.5 py-0.2 bg-purple-900/60 text-purple-300 rounded-full font-mono border border-purple-700/40">版圖</span>
+          </button>
+          <button onclick="setFilter('history')" id="tab-history" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5 whitespace-nowrap">
+            <span>📅 歷次對比 (2022 vs 2026)</span>
+            <span class="text-[10px] px-1.5 py-0.2 bg-emerald-900/60 text-emerald-300 rounded-full font-mono border border-emerald-700/40">消長</span>
+          </button>
+          <button onclick="setFilter('council')" id="tab-council" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🏛️ 全台議員 (919席/221區)</span>
+            <span class="text-[10px] px-1.5 py-0.2 bg-amber-900/60 text-amber-300 rounded-full font-mono border border-amber-700/40">22縣市</span>
           </button>
         </div>
 
@@ -250,6 +1002,16 @@
           </a>
         </div>
       </div>
+    </div>
+
+    <!-- 歷次選舉消長對比區塊 (History Section) -->
+    <div id="historySection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4 space-y-4">
+      <div id="historyContainer" class="space-y-4"></div>
+    </div>
+
+    <!-- 全台縣市議員專區 (Council Section) -->
+    <div id="councilSection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4 space-y-4">
+      <div id="councilContainer" class="space-y-4"></div>
     </div>
 
     <!-- 縣市開票卡片網格 (City Election Cards Grid) -->
@@ -336,13 +1098,25 @@
 
       const mapSection = document.getElementById('mapSection');
       const cardsGrid = document.getElementById('cardsGrid');
+      const historySection = document.getElementById('historySection');
+      const councilSection = document.getElementById('councilSection');
+
+      if (mapSection) mapSection.classList.add('hidden');
+      if (cardsGrid) cardsGrid.classList.add('hidden');
+      if (historySection) historySection.classList.add('hidden');
+      if (councilSection) councilSection.classList.add('hidden');
+
       if (filter === 'map') {
         if (mapSection) mapSection.classList.remove('hidden');
-        if (cardsGrid) cardsGrid.classList.add('hidden');
         const mapImg = document.getElementById('taiwanMapImg');
         if (mapImg) mapImg.src = `taiwan_election_map.png?t=${Date.now()}`;
+      } else if (filter === 'history') {
+        if (historySection) historySection.classList.remove('hidden');
+        fetchHistoryData();
+      } else if (filter === 'council') {
+        if (councilSection) councilSection.classList.remove('hidden');
+        fetchCouncilData();
       } else {
-        if (mapSection) mapSection.classList.add('hidden');
         if (cardsGrid) cardsGrid.classList.remove('hidden');
         renderCards();
       }
@@ -679,6 +1453,378 @@
     window.addEventListener('DOMContentLoaded', () => {
       checkAuthentication();
     });
+  
+    // === 歷史對比與議員擴充模組 ===
+    let historyData = null;
+    let councilData = null;
+    let expandedCouncilCities = {};
+    let councilSearchQuery = '';
+
+    async function fetchHistoryData() {
+      if (!historyData) {
+        try {
+          const res = await fetch(`history_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            historyData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchHistoryData error", e);
+        }
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyContainer');
+      if (!container || !historyData) return;
+
+      const m22 = historyData.mayoral["2022"];
+      const m26 = historyData.mayoral["2026"];
+      const c22 = historyData.council["2022"];
+      const c26 = historyData.council["2026"];
+
+      const partyStyles = {
+        "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵" },
+        "民進黨": { border: "border-emerald-800/40", bg: "bg-emerald-950/40", text: "text-emerald-400", bar: "bg-emerald-500", icon: "🟢" },
+        "無黨籍": { border: "border-purple-800/40", bg: "bg-purple-950/40", text: "text-purple-400", bar: "bg-purple-500", icon: "🟣" },
+        "民眾黨": { border: "border-cyan-800/40", bg: "bg-cyan-950/40", text: "text-cyan-400", bar: "bg-cyan-500", icon: "⚪" },
+        "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡" },
+      };
+
+      let html = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🏛️</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市長選舉歷次得票消長</h2>
+                <p class="text-xs text-slate-400">總票數由 2022 年 1,149 萬票成長至 2026 年 1,253 萬票 (+104 萬票)</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800/50 rounded-full font-mono self-start sm:self-auto">中選會官方統計</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      m26.parties.forEach(p26 => {
+        const p22 = m22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
+        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
+        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
+              <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
+                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
+                <div class="text-slate-400 font-mono mb-1">2022 上屆成效</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+                <div class="text-sky-400 font-mono mb-1">2026 本屆實況</div>
+                <div class="text-sm sm:text-base font-bold text-white font-mono">${p26.seats} 席 ‧ ${p26.percent}%</div>
+                <div class="text-[11px] ${sty.text} font-mono font-bold">${formatNumber(p26.votes)} 票</div>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span>2022: ${p22.percent}%</span>
+                <span>2026: ${p26.percent}%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                <div class="${sty.bar} h-full transition-all duration-700" style="width: ${p26.percent}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🗳️</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市議員席次與政黨得票消長（共 919 席）</h2>
+                <p class="text-xs text-slate-400">總票數由 2022 年 1,140 萬票成長至 2026 年 1,243 萬票，基層民意全面洗牌</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 bg-sky-950 text-sky-400 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">221 個選區匯總</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      `;
+
+      c26.parties.forEach(p26 => {
+        const p22 = c22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
+        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
+        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/60">
+              <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
+                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
+                <div class="text-slate-400 font-mono mb-1">2022 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+              </div>
+              <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
+                <div class="text-sky-400 font-mono mb-1">2026 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-white font-mono">${p26.seats} 席 ‧ ${p26.percent}%</div>
+                <div class="text-[11px] ${sty.text} font-mono font-bold">${formatNumber(p26.votes)} 票</div>
+              </div>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                <span>2022: ${p22.percent}%</span>
+                <span>2026: ${p26.percent}%</span>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
+                <div class="${sty.bar} h-full transition-all duration-700" style="width: ${p26.percent}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    async function fetchCouncilData() {
+      if (!councilData) {
+        try {
+          const res = await fetch(`council_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            councilData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchCouncilData error", e);
+        }
+      }
+      renderCouncil();
+    }
+
+    function handleCouncilSearch(val) {
+      councilSearchQuery = val.trim().toLowerCase();
+      renderCouncil();
+    }
+
+    function toggleCouncilCity(cityCode) {
+      expandedCouncilCities[cityCode] = !expandedCouncilCities[cityCode];
+      const panel = document.getElementById(`council-panel-${cityCode}`);
+      const arrow = document.getElementById(`council-arrow-${cityCode}`);
+      if (panel) {
+        if (expandedCouncilCities[cityCode]) {
+          panel.classList.remove('hidden');
+          if (arrow) arrow.innerText = "▲ 收起各選區";
+        } else {
+          panel.classList.add('hidden');
+          if (arrow) arrow.innerText = "▼ 展開各選區名單";
+        }
+      }
+    }
+
+    function renderCouncil() {
+      const container = document.getElementById('councilContainer');
+      if (!container || !councilData) return;
+
+      const partyStyles = {
+        "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵", badge: "bg-blue-950 text-blue-400 border border-blue-800/40" },
+        "民進黨": { border: "border-emerald-800/40", bg: "bg-emerald-950/40", text: "text-emerald-400", bar: "bg-emerald-500", icon: "🟢", badge: "bg-emerald-950 text-emerald-400 border border-emerald-800/40" },
+        "無黨籍": { border: "border-purple-800/40", bg: "bg-purple-950/40", text: "text-purple-400", bar: "bg-purple-500", icon: "🟣", badge: "bg-purple-950 text-purple-400 border border-purple-800/40" },
+        "民眾黨": { border: "border-cyan-800/40", bg: "bg-cyan-950/40", text: "text-cyan-400", bar: "bg-cyan-500", icon: "⚪", badge: "bg-cyan-950 text-cyan-400 border border-cyan-800/40" },
+        "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡", badge: "bg-amber-950 text-amber-400 border border-amber-800/40" },
+      };
+
+      let html = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">2026 全國縣市議員政黨席次總榜（共 ${councilData.totalSeats} 席）</h2>
+                <p class="text-xs text-slate-400">全國 22 縣市議會 ‧ 221 個選區開票全數底定 ‧ 累計 ${formatNumber(councilData.totalVotes)} 票</p>
+              </div>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <input type="text" oninput="handleCouncilSearch(this.value)" value="${councilSearchQuery}" placeholder="🔍 搜尋縣市、議員或選區..." 
+                class="w-full px-3 py-1.5 text-xs bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+      `;
+
+      councilData.nationSummary.slice(0, 5).forEach(p => {
+        const sty = partyStyles[p.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
+        html += `
+          <div class="${sty.bg} border ${sty.border} rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+              <span class="font-bold flex items-center gap-1">${sty.icon} ${p.party}</span>
+              <span class="text-[11px] font-mono font-bold ${sty.text}">${p.seats} 席</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold font-mono text-white">${formatNumber(p.votes)}</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="${sty.bar} h-full rounded-full" style="width: ${Math.min(100, p.percent * 2)}%"></div>
+            </div>
+            <div class="text-[10px] sm:text-[11px] text-slate-400 font-mono mt-1 flex justify-between">
+              <span>得票率</span>
+              <span class="${sty.text} font-bold">${p.percent}%</span>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+
+        <div class="space-y-4">
+      `;
+
+      const filteredCities = councilData.cities.filter(city => {
+        if (!councilSearchQuery) return true;
+        const matchCity = city.name.toLowerCase().includes(councilSearchQuery);
+        const matchRace = city.districts.some(r => 
+          r.name.toLowerCase().includes(councilSearchQuery) || 
+          r.area.toLowerCase().includes(councilSearchQuery) ||
+          r.candidates.some(cand => cand.name.toLowerCase().includes(councilSearchQuery))
+        );
+        return matchCity || matchRace;
+      });
+
+      filteredCities.forEach(city => {
+        const isExpanded = !!(expandedCouncilCities[city.code] || councilSearchQuery);
+        html += `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg font-bold text-white">${city.name}議會</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800/50 font-mono">
+                  應選 ${city.totalSeats} 席
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">共 ${city.districtsCount} 個選區</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+        `;
+
+        city.partySeats.forEach(ps => {
+          const sty = partyStyles[ps.party] || { badge: "bg-slate-800 text-slate-300" };
+          html += `
+            <span class="text-[11px] px-2 py-0.5 rounded-md font-mono ${sty.badge}">
+              ${ps.party} ${ps.seats}
+            </span>
+          `;
+        });
+
+        html += `
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <button onclick="toggleCouncilCity('${city.code}')" class="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-700 text-sky-400 hover:text-sky-300 rounded-xl text-xs font-semibold flex items-center justify-between border border-slate-700/60 transition">
+                <span class="flex items-center gap-1.5">
+                  <span>📋</span>
+                  <span>查看 ${city.name} 各選區當選名單與得票（${city.districtsCount} 個選舉區）</span>
+                </span>
+                <span id="council-arrow-${city.code}" class="font-mono text-slate-400">${isExpanded ? '▲ 收起各選區' : '▼ 展開各選區名單'}</span>
+              </button>
+
+              <div id="council-panel-${city.code}" class="${isExpanded ? '' : 'hidden'} mt-3 space-y-3">
+        `;
+
+        city.districts.forEach(race => {
+          if (councilSearchQuery) {
+            const matchR = race.name.toLowerCase().includes(councilSearchQuery) || 
+                           race.area.toLowerCase().includes(councilSearchQuery) ||
+                           race.candidates.some(c => c.name.toLowerCase().includes(councilSearchQuery));
+            if (!matchR && !city.name.toLowerCase().includes(councilSearchQuery)) return;
+          }
+
+          html += `
+            <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-850 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm font-bold text-white">${race.name}</span>
+                  <span class="text-[11px] text-slate-400">（${race.area}）</span>
+                  <span class="text-[10px] px-1.5 py-0.2 bg-slate-800 text-amber-300 rounded font-mono">應選 ${race.quota} 席</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-mono">開票完成 100%</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+          `;
+
+          race.candidates.forEach(cand => {
+            const isElected = cand.isElected;
+            const sty = partyStyles[cand.party] || { badge: "bg-slate-800 text-slate-300", text: "text-slate-300" };
+            html += `
+              <div class="flex items-center justify-between p-2 rounded-lg ${isElected ? 'bg-slate-900/90 border border-emerald-500/30' : 'bg-slate-900/40 border border-slate-850'}">
+                <div class="flex items-center gap-1.5 truncate mr-2">
+                  <span class="text-[11px] font-mono text-slate-500 w-4">${cand.no}</span>
+                  <span class="text-xs font-bold ${isElected ? 'text-white' : 'text-slate-300'} truncate">${cand.name}</span>
+                  <span class="text-[10px] px-1 py-0.2 rounded ${sty.badge} font-mono shrink-0">${cand.party}</span>
+                  ${isElected ? '<span class="text-[10px] px-1 py-0.2 bg-emerald-950 text-emerald-400 border border-emerald-800/40 rounded shrink-0 font-bold">當選</span>' : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-mono font-bold ${isElected ? 'text-emerald-400' : 'text-slate-400'}">${formatNumber(cand.votes)}</div>
+                  <div class="text-[10px] font-mono text-slate-500">${cand.percent}%</div>
+                </div>
+              </div>
+            `;
+          });
+
+          html += `
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+              </div>
+            </div>
+
+          </div>
+        `;
+      });
+
+      html += `
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
   </script>
 </body>
 </html>
