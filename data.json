@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:05:58",
+  "timestamp": "17:06:52",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 29,
-  "totalVotes": 4472006,
+  "openedPrecincts": 35,
+  "totalVotes": 4480419,
   "cities": [
     {
       "id": "台北市",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 6,
+      "openedPrecincts": 8,
       "candidates": [
         {
           "id": "新北市-1",
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 480993,
+          "votes": 481121,
           "isLeading": false
         }
       ]
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 11,
+      "openedPrecincts": 13,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 2,
+      "openedPrecincts": 4,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -316,7 +316,7 @@
           "name": "許淑華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 44781,
+          "votes": 45033,
           "isLeading": true
         },
         {
@@ -325,7 +325,7 @@
           "name": "温世政",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 28236,
+          "votes": 29021,
           "isLeading": false
         }
       ]
@@ -370,7 +370,7 @@
           "name": "王美惠",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 21176,
+          "votes": 22191,
           "isLeading": true
         },
         {
@@ -406,7 +406,7 @@
           "name": "吳品叡",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 18820,
+          "votes": 21802,
           "isLeading": false
         }
       ]
@@ -424,7 +424,7 @@
           "name": "蘇清泉",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 62410,
+          "votes": 64891,
           "isLeading": true
         },
         {
@@ -478,7 +478,7 @@
           "name": "張峻",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 10674,
+          "votes": 10943,
           "isLeading": true
         },
         {
@@ -487,7 +487,7 @@
           "name": "游淑貞",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 10357,
+          "votes": 10858,
           "isLeading": false
         },
         {
