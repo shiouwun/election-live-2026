@@ -1,17 +1,17 @@
 {
-  "timestamp": "17:32:50",
+  "timestamp": "17:33:42",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 233,
-  "totalVotes": 5419475,
+  "openedPrecincts": 248,
+  "totalVotes": 5449375,
   "cities": [
     {
       "id": "台北市",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 6,
+      "openedPrecincts": 7,
       "candidates": [
         {
           "id": "台北市-1",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 50,
+      "openedPrecincts": 53,
       "candidates": [
         {
           "id": "新北市-1",
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 271085,
+          "votes": 278646,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 219063,
+          "votes": 225078,
           "isLeading": false
         }
       ]
@@ -92,7 +92,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 13,
+      "openedPrecincts": 15,
       "candidates": [
         {
           "id": "台中市-1",
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 68,
+      "openedPrecincts": 73,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 47,
+      "openedPrecincts": 50,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -254,7 +254,7 @@
       "name": "苗栗縣",
       "category": "battle",
       "totalPrecincts": 508,
-      "openedPrecincts": 0,
+      "openedPrecincts": 1,
       "candidates": [
         {
           "id": "苗栗縣-1",
@@ -271,7 +271,7 @@
           "name": "陳品安",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 54979,
+          "votes": 65382,
           "isLeading": false
         }
       ]
@@ -424,7 +424,7 @@
           "name": "周春米",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 89112,
+          "votes": 95001,
           "isLeading": true
         },
         {
@@ -433,7 +433,7 @@
           "name": "蘇清泉",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 68011,
+          "votes": 68043,
           "isLeading": false
         }
       ]
