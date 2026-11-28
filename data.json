@@ -1,10 +1,10 @@
 {
-  "timestamp": "18:12:00",
+  "timestamp": "18:12:52",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 1956,
-  "totalVotes": 5805398,
+  "totalVotes": 5805516,
   "cities": [
     {
       "id": "台北市",
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 563902,
+          "votes": 563946,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 544256,
+          "votes": 544283,
           "isLeading": false
         }
       ]
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 222817,
+          "votes": 222863,
           "isLeading": true
         },
         {
@@ -136,7 +136,7 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 202296,
+          "votes": 202297,
           "isLeading": false
         }
       ]
