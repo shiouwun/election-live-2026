@@ -173,6 +173,89 @@
       </div>
     </div>
 
+    <!-- 全台各政黨加總總票數與得票率看板 (Nationwide Party Totals Card) -->
+    <div class="max-w-6xl w-full mx-auto px-4 pt-3">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-1.5 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📊</span>
+            <div>
+              <h3 class="text-sm font-bold text-white tracking-wide">全台各政黨總得票數與總得票率（全台 22 縣市匯總）</h3>
+              <p class="text-xs text-slate-400">全台有效總票數：<strong class="text-emerald-400 font-mono">10,127,126</strong> 票</p>
+            </div>
+          </div>
+          <span class="text-xs text-slate-400 font-mono">計票完成率：<strong class="text-sky-400">99.3%</strong></span>
+        </div>
+        
+        <div id="partySummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center sm:text-left">
+          <!-- 民主進步黨 -->
+          <div class="bg-emerald-950/40 border border-emerald-800/40 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-emerald-300 mb-1">
+              <span class="font-bold flex items-center gap-1">🟢 民主進步黨</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-emerald-900/80 rounded font-mono">10 席</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-emerald-400">4,987,414</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="bg-emerald-500 h-full rounded-full" style="width: 49.25%"></div>
+            </div>
+            <div class="text-[11px] text-slate-300 font-mono mt-1 flex justify-between">
+              <span>全台得票率</span>
+              <span class="text-emerald-400 font-bold">49.25%</span>
+            </div>
+          </div>
+
+          <!-- 中國國民黨 -->
+          <div class="bg-blue-950/40 border border-blue-800/40 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-blue-300 mb-1">
+              <span class="font-bold flex items-center gap-1">🔵 中國國民黨</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-blue-900/80 rounded font-mono">11 席</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-blue-400">4,856,561</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="bg-blue-500 h-full rounded-full" style="width: 47.96%"></div>
+            </div>
+            <div class="text-[11px] text-slate-300 font-mono mt-1 flex justify-between">
+              <span>全台得票率</span>
+              <span class="text-blue-400 font-bold">47.96%</span>
+            </div>
+          </div>
+
+          <!-- 無黨籍 -->
+          <div class="bg-purple-950/40 border border-purple-800/40 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-purple-300 mb-1">
+              <span class="font-bold flex items-center gap-1">🟣 無黨籍</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-purple-900/80 rounded font-mono">1 席</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-purple-400">230,687</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="bg-purple-500 h-full rounded-full" style="width: 2.28%"></div>
+            </div>
+            <div class="text-[11px] text-slate-300 font-mono mt-1 flex justify-between">
+              <span>全台得票率</span>
+              <span class="text-purple-400 font-bold">2.28%</span>
+            </div>
+          </div>
+
+          <!-- 台灣民眾黨 -->
+          <div class="bg-cyan-950/40 border border-cyan-800/40 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs text-cyan-300 mb-1">
+              <span class="font-bold flex items-center gap-1">⚪ 台灣民眾黨</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-cyan-900/80 rounded font-mono">0 席</span>
+            </div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-cyan-400">52,464</div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="bg-cyan-500 h-full rounded-full" style="width: 0.52%"></div>
+            </div>
+            <div class="text-[11px] text-slate-300 font-mono mt-1 flex justify-between">
+              <span>全台得票率</span>
+              <span class="text-cyan-400 font-bold">0.52%</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
     <!-- 縣市分類標籤 (City Category Filter Tabs) -->
     <div class="max-w-6xl w-full mx-auto px-4 pt-4">
       <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1">
