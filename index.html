@@ -751,6 +751,7 @@
   
     // === 歷次對比與全台議員擴充模組 ===
     let historyData = null;
+    let selectedHistoryYear = '2022';
     let councilData = null;
     let expandedCouncilCities = {};
     let councilSearchQuery = '';
@@ -769,14 +770,20 @@
       renderHistory();
     }
 
+    function selectHistoryYear(yr) {
+      selectedHistoryYear = yr;
+      renderHistory();
+    }
+
     function renderHistory() {
       const container = document.getElementById('historyContainer');
       if (!container || !historyData) return;
 
-      const m22 = historyData.mayoral["2022"];
-      const m26 = historyData.mayoral["2026"];
-      const c22 = historyData.council["2022"];
-      const c26 = historyData.council["2026"];
+      const yr = selectedHistoryYear || '2022';
+      const mPast = (historyData.mayoral && historyData.mayoral[yr]) || { totalVotes: 0, turnout: '--', parties: [] };
+      const m26 = (historyData.mayoral && historyData.mayoral["2026"]) || { totalVotes: 0, turnout: '--', parties: [] };
+      const cPast = (historyData.council && historyData.council[yr]) || { totalSeats: 0, totalVotes: 0, parties: [] };
+      const c26 = (historyData.council && historyData.council["2026"]) || { totalSeats: 0, totalVotes: 0, parties: [] };
 
       const partyStyles = {
         "國民黨": { border: "border-blue-800/40", bg: "bg-blue-950/40", text: "text-blue-400", bar: "bg-blue-500", icon: "🔵" },
@@ -786,14 +793,48 @@
         "時代力量": { border: "border-amber-800/40", bg: "bg-amber-950/40", text: "text-amber-400", bar: "bg-amber-500", icon: "🟡" },
       };
 
+      const yearDescriptions = {
+        "2022": "2022 九合一選舉（上屆 ‧ 國民黨 14 席、民進黨 5 席、民眾黨 1 席）",
+        "2018": "2018 九合一選舉（韓流狂潮 ‧ 國民黨 15 席大勝、民進黨 6 席）",
+        "2014": "2014 九合一選舉（太陽花學運後 ‧ 民進黨 13 席大勝、國民黨 6 席）"
+      };
+
       let html = `
+        <!-- 年份動態切換器 (Year Selector) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">📅</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-white">歷屆九合一選舉對照基準：<span class="text-sky-400 font-mono">${yr} 年</span> 🆚 2026 年</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-950 text-sky-300 border border-sky-800/60 font-mono">動態自選</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">${yearDescriptions[yr] || '歷史選情對照'}</p>
+            </div>
+          </div>
+
+          <!-- 年份選擇按鈕組 -->
+          <div class="flex items-center space-x-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 self-start sm:self-auto">
+            <button onclick="selectHistoryYear('2022')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${yr === '2022' ? 'bg-sky-600 text-white shadow-md shadow-sky-600/40' : 'text-slate-400 hover:text-slate-200'}">
+              <span>2022 上屆</span>
+            </button>
+            <button onclick="selectHistoryYear('2018')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${yr === '2018' ? 'bg-sky-600 text-white shadow-md shadow-sky-600/40' : 'text-slate-400 hover:text-slate-200'}">
+              <span>2018 韓流</span>
+            </button>
+            <button onclick="selectHistoryYear('2014')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${yr === '2014' ? 'bg-sky-600 text-white shadow-md shadow-sky-600/40' : 'text-slate-400 hover:text-slate-200'}">
+              <span>2014 太陽花</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 縣市長歷次消長 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
             <div class="flex items-center gap-2">
               <span class="text-2xl">🏛️</span>
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市長選舉歷次得票消長</h2>
-                <p class="text-xs text-slate-400">總票數由 2022 年 1,149 萬票成長至 2026 年 1,253 萬票 (+104 萬票)</p>
+                <h2 class="text-base sm:text-lg font-bold text-white">${yr} vs 2026 全國縣市長選舉歷次得票消長</h2>
+                <p class="text-xs text-slate-400">總有效票數：${yr} 年 ${formatNumber(mPast.totalVotes)} 票 ➔ 2026 年 ${formatNumber(m26.totalVotes)} 票</p>
               </div>
             </div>
             <span class="text-xs px-2.5 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800/50 rounded-full font-mono self-start sm:self-auto">中選會官方統計</span>
@@ -803,11 +844,14 @@
       `;
 
       m26.parties.forEach(p26 => {
-        const p22 = m22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const pPast = mPast.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
         const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
-        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
-        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
-        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+        
+        const diffSeats = p26.seats - pPast.seats;
+        const diffPct = +(p26.percent - pPast.percent).toFixed(2);
+        const diffSeatsStr = diffSeats > 0 ? `+${diffSeats}` : `${diffSeats}`;
+        const diffPctStr = diffPct > 0 ? `+${diffPct}%` : `${diffPct}%`;
+        const seatBadgeClass = diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
 
         html += `
           <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
@@ -815,15 +859,15 @@
               <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
               <div class="flex items-center gap-2">
                 <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
-                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+                <span class="text-xs font-mono font-bold ${diffPct > 0 ? 'text-emerald-400' : (diffPct < 0 ? 'text-rose-400' : 'text-slate-400')}">得票率 ${diffPctStr}</span>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
-                <div class="text-slate-400 font-mono mb-1">2022 上屆成效</div>
-                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
-                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+                <div class="text-slate-400 font-mono mb-1">${yr} 該屆成績</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${pPast.seats} 席 ‧ ${pPast.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(pPast.votes)} 票</div>
               </div>
               <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
                 <div class="text-sky-400 font-mono mb-1">2026 本屆實況</div>
@@ -834,7 +878,7 @@
 
             <div class="mt-3 space-y-1.5">
               <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                <span>2022: ${p22.percent}%</span>
+                <span>${yr}: ${pPast.percent}%</span>
                 <span>2026: ${p26.percent}%</span>
               </div>
               <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
@@ -849,27 +893,31 @@
           </div>
         </div>
 
+        <!-- 議員歷次消長 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-2 mb-4">
             <div class="flex items-center gap-2">
               <span class="text-2xl">🗳️</span>
               <div>
-                <h2 class="text-base sm:text-lg font-bold text-white">2022 vs 2026 全國縣市議員席次與政黨得票消長（共 919 席）</h2>
-                <p class="text-xs text-slate-400">總票數由 2022 年 1,140 萬票成長至 2026 年 1,243 萬票，基層民意全面洗牌</p>
+                <h2 class="text-base sm:text-lg font-bold text-white">${yr} vs 2026 全國縣市議員席次與政黨得票消長</h2>
+                <p class="text-xs text-slate-400">總票數：${yr} 年 ${formatNumber(cPast.totalVotes)} 票 ➔ 2026 年 ${formatNumber(c26.totalVotes)} 票</p>
               </div>
             </div>
-            <span class="text-xs px-2.5 py-1 bg-sky-950 text-sky-400 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">221 個選區匯總</span>
+            <span class="text-xs px-2.5 py-1 bg-sky-950 text-sky-400 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">全台議會統計</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       `;
 
       c26.parties.forEach(p26 => {
-        const p22 = c22.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
+        const pPast = cPast.parties.find(x => x.party === p26.party) || { seats: 0, votes: 0, percent: 0 };
         const sty = partyStyles[p26.party] || { border: "border-slate-800", bg: "bg-slate-950", text: "text-slate-200", bar: "bg-slate-500", icon: "⚪" };
-        const diffSeatsStr = p26.diffSeats > 0 ? `+${p26.diffSeats}` : `${p26.diffSeats}`;
-        const diffPctStr = p26.diffPct > 0 ? `+${p26.diffPct}%` : `${p26.diffPct}%`;
-        const seatBadgeClass = p26.diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (p26.diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
+        
+        const diffSeats = p26.seats - pPast.seats;
+        const diffPct = +(p26.percent - pPast.percent).toFixed(2);
+        const diffSeatsStr = diffSeats > 0 ? `+${diffSeats}` : `${diffSeats}`;
+        const diffPctStr = diffPct > 0 ? `+${diffPct}%` : `${diffPct}%`;
+        const seatBadgeClass = diffSeats > 0 ? 'bg-emerald-900/80 text-emerald-300' : (diffSeats < 0 ? 'bg-rose-900/80 text-rose-300' : 'bg-slate-800 text-slate-300');
 
         html += `
           <div class="${sty.bg} border ${sty.border} rounded-xl p-4">
@@ -877,15 +925,15 @@
               <span class="font-bold text-base text-white flex items-center gap-1.5">${sty.icon} ${p26.party}</span>
               <div class="flex items-center gap-2">
                 <span class="text-xs px-2 py-0.5 rounded font-mono ${seatBadgeClass}">席次 ${diffSeatsStr}</span>
-                <span class="text-xs font-mono font-bold ${p26.diffPct > 0 ? 'text-emerald-400' : 'text-rose-400'}">得票率 ${diffPctStr}</span>
+                <span class="text-xs font-mono font-bold ${diffPct > 0 ? 'text-emerald-400' : (diffPct < 0 ? 'text-rose-400' : 'text-slate-400')}">得票率 ${diffPctStr}</span>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-850">
-                <div class="text-slate-400 font-mono mb-1">2022 議員席次</div>
-                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${p22.seats} 席 ‧ ${p22.percent}%</div>
-                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(p22.votes)} 票</div>
+                <div class="text-slate-400 font-mono mb-1">${yr} 議員席次</div>
+                <div class="text-sm sm:text-base font-bold text-slate-200 font-mono">${pPast.seats} 席 ‧ ${pPast.percent}%</div>
+                <div class="text-[11px] text-slate-400 font-mono">${formatNumber(pPast.votes)} 票</div>
               </div>
               <div class="bg-slate-900/80 rounded-lg p-2.5 border border-slate-800">
                 <div class="text-sky-400 font-mono mb-1">2026 議員席次</div>
@@ -896,7 +944,7 @@
 
             <div class="mt-3 space-y-1.5">
               <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                <span>2022: ${p22.percent}%</span>
+                <span>${yr}: ${pPast.percent}%</span>
                 <span>2026: ${p26.percent}%</span>
               </div>
               <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden flex">
@@ -1007,7 +1055,8 @@
         <div class="space-y-4">
       `;
 
-      const filteredCities = councilData.cities.filter(city => {
+      const cityList = councilData.councils || councilData.cities || [];
+      const filteredCities = cityList.filter(city => {
         if (!councilSearchQuery) return true;
         const matchCity = city.name.toLowerCase().includes(councilSearchQuery);
         const matchRace = city.districts.some(r => 
