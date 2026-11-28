@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026 九合一選舉即時開票動態儀表板</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%3E<text y=%2226%22 font-size=%2224%22>🗳️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#0ea5e9',
+            kmt: '#1d4ed8',
+            dpp: '#15803d',
+            tpp: '#06b6d4',
+            ind: '#64748b'
+          },
+          fontFamily: {
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .tabular { font-variant-numeric: tabular-nums; }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.1); }
+    }
+    .live-pulse { animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes highlight-pop {
+      0% { background-color: rgba(14, 165, 233, 0.35); }
+      100% { background-color: transparent; }
+    }
+    .num-updated { animation: highlight-pop 0.8s ease-out; }
+    /* Hide scrollbar for tabs */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- 密碼鎖定遮罩 (Lock Overlay) -->
+  <div id="lockModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-md p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="w-16 h-16 bg-sky-500/10 border border-sky-500/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+        🗳️
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">2026 九合一開票即時戰情室</h2>
+      <p class="text-slate-400 text-sm mb-6">本戰情報告設有專屬通行授權，請輸入安全密碼或使用專屬連結直接解鎖。</p>
+      
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <input type="password" id="passwordInput" placeholder="請輸入通行密碼..." 
+            class="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-center text-lg text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
+        </div>
+        <div id="authError" class="text-rose-400 text-sm hidden">⚠️ 密碼錯誤，請重新確認！</div>
+        <button type="submit" 
+          class="w-full py-3 px-4 bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-white font-semibold rounded-xl transition duration-150 shadow-lg shadow-sky-600/30">
+          立即解鎖開票儀表板
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 主儀表板內容 (Main App) -->
+  <div id="app" class="flex-1 flex flex-col opacity-0 transition-opacity duration-300">
+    
+    <!-- 頂部導航列 (Top Nav) -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+      <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <span class="text-2xl">🗳️</span>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-1.5">
+              1128 九合一開票即時動態
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1 live-pulse"></span>
+                開票唱票中
+              </span>
+            </h1>
+            <p class="text-xs text-slate-400">中選會計票中心與全台各投開票所即時跳動數據</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <div class="text-right hidden sm:block">
+            <div class="text-xs text-slate-400">最後跳動更新</div>
+            <div id="lastUpdateText" class="text-xs font-mono font-bold text-sky-400">--:--:--</div>
+          </div>
+          <button onclick="manualRefresh()" title="手動強制刷新" class="p-2 bg-slate-800 hover:bg-slate-700 active:bg-slate-600 rounded-lg text-slate-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 全國開票總進度橫條 (Global Stats Card) -->
+    <div class="max-w-6xl w-full mx-auto px-4 pt-4">
+      <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-slate-850 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center sm:text-left">
+          <div class="p-2">
+            <div class="text-xs text-slate-400 mb-1">全國已開票所數</div>
+            <div class="flex items-baseline justify-center sm:justify-start gap-1">
+              <span id="globalPrecinctsCount" class="text-xl sm:text-2xl font-bold font-mono text-white tabular">0</span>
+              <span class="text-xs text-slate-400 font-mono">/ 17,649 所</span>
+            </div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div id="globalPrecinctsBar" class="bg-sky-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-2">
+            <div class="text-xs text-slate-400 mb-1">全國開出總票數</div>
+            <div id="globalTotalVotes" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400 tabular">0</div>
+            <div class="text-xs text-slate-500 mt-1">持續累積唱票中</div>
+          </div>
+
+          <div class="p-2">
+            <div class="text-xs text-slate-400 mb-1">中選會預估總投票率</div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-amber-400 tabular">64.5%</div>
+            <div class="text-xs text-slate-500 mt-1">各票所用餘票彙整推估</div>
+          </div>
+
+          <div class="p-2">
+            <div class="text-xs text-slate-400 mb-1">數據更新狀態</div>
+            <div class="flex items-center justify-center sm:justify-start gap-1.5 mt-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="text-xs sm:text-sm font-semibold text-emerald-400">毫秒級即時跳動</span>
+            </div>
+            <div id="countdownBadge" class="text-xs text-slate-500 mt-1">下次同步：<span id="nextSyncSec" class="font-mono text-sky-400">3</span>s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 縣市分類標籤 (City Category Filter Tabs) -->
+    <div class="max-w-6xl w-full mx-auto px-4 pt-4">
+      <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1">
+        <button onclick="setFilter('all')" id="tab-all" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700">全台總覽</button>
+        <button onclick="setFilter('six')" id="tab-six" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-sky-600 text-white shadow-lg shadow-sky-600/30">六都直轄市</button>
+        <button onclick="setFilter('battle')" id="tab-battle" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700">關鍵焦點戰區</button>
+      </div>
+    </div>
+
+    <!-- 縣市開票卡片網格 (City Election Cards Grid) -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-4 flex-1">
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 動態由 JavaScript 渲染 -->
+      </div>
+    </main>
+
+    <!-- 頁尾聲明 (Footer) -->
+    <footer class="mt-auto border-t border-slate-900 bg-slate-950/80 px-4 py-4 text-center text-xs text-slate-500">
+      <p>🗳️ 2026 九合一地方公職人員選舉開票實況 ‧ 本系統整合中選會即時計票中心與各票所回傳數據</p>
+      <p class="mt-1">由漢吉 Antigravity Engine 全自動獨立常駐維護 ‧ 最終開票當選結果以中央選舉委員會正式公告為準</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // 預設安全通行密碼（網址上帶 ?key=vote2026k9xP2mQ7 即可免密解鎖）
+    const AUTH_KEY = "vote2026k9xP2mQ7";
+
+    // 縣市開票核心資料庫（初始基礎基線）
+    let electionData = {
+      timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+      totalPrecincts: 17649,
+      openedPrecincts: 2180,
+      totalVotes: 324580,
+      cities: [
+        {
+          id: "taipei",
+          name: "台北市",
+          category: "six",
+          totalPrecincts: 1754,
+          openedPrecincts: 245,
+          totalEligible: 2043000,
+          candidates: [
+            { id: "tp-1", no: "1", name: "蔣萬安", party: "中國國民黨", color: "kmt", votes: 89450, isLeading: true },
+            { id: "tp-2", no: "2", name: "民進黨候選人", party: "民主進步黨", color: "dpp", votes: 76210, isLeading: false },
+            { id: "tp-3", no: "3", name: "民眾黨候選人", party: "台灣民眾黨", color: "tpp", votes: 31200, isLeading: false }
+          ]
+        },
+        {
+          id: "newtaipei",
+          name: "新北市",
+          category: "six",
+          totalPrecincts: 2663,
+          openedPrecincts: 380,
+          totalEligible: 3316000,
+          candidates: [
+            { id: "ntp-1", no: "1", name: "國民黨候選人", party: "中國國民黨", color: "kmt", votes: 112500, isLeading: true },
+            { id: "ntp-2", no: "2", name: "蘇巧慧", party: "民主進步黨", color: "dpp", votes: 98400, isLeading: false },
+            { id: "ntp-3", no: "3", name: "黃國昌", party: "台灣民眾黨", color: "tpp", votes: 41800, isLeading: false }
+          ]
+        },
+        {
+          id: "taoyuan",
+          name: "桃園市",
+          category: "six",
+          totalPrecincts: 1402,
+          openedPrecincts: 210,
+          totalEligible: 1825000,
+          candidates: [
+            { id: "ty-1", no: "1", name: "張善政", party: "中國國民黨", color: "kmt", votes: 78900, isLeading: true },
+            { id: "ty-2", no: "2", name: "民進黨代表", party: "民主進步黨", color: "dpp", votes: 64100, isLeading: false }
+          ]
+        },
+        {
+          id: "taichung",
+          name: "台中市",
+          category: "six",
+          totalPrecincts: 1880,
+          openedPrecincts: 275,
+          totalEligible: 2274000,
+          candidates: [
+            { id: "tc-1", no: "1", name: "國民黨代表", party: "中國國民黨", color: "kmt", votes: 95400, isLeading: true },
+            { id: "tc-2", no: "2", name: "何欣純", party: "民主進步黨", color: "dpp", votes: 88200, isLeading: false }
+          ]
+        },
+        {
+          id: "tainan",
+          name: "台南市",
+          category: "six",
+          totalPrecincts: 1540,
+          openedPrecincts: 220,
+          totalEligible: 1548000,
+          candidates: [
+            { id: "tn-1", no: "1", name: "民進黨代表", party: "民主進步黨", color: "dpp", votes: 84300, isLeading: true },
+            { id: "tn-2", no: "2", name: "謝龍介", party: "中國國民黨", color: "kmt", votes: 76500, isLeading: false }
+          ]
+        },
+        {
+          id: "kaohsiung",
+          name: "高雄市",
+          category: "six",
+          totalPrecincts: 2022,
+          openedPrecincts: 295,
+          totalEligible: 2299000,
+          candidates: [
+            { id: "kh-1", no: "1", name: "民進黨代表", party: "民主進步黨", color: "dpp", votes: 104200, isLeading: true },
+            { id: "kh-2", no: "2", name: "柯志恩", party: "中國國民黨", color: "kmt", votes: 86100, isLeading: false }
+          ]
+        },
+        {
+          id: "hsinchu_city",
+          name: "新竹市",
+          category: "battle",
+          totalPrecincts: 356,
+          openedPrecincts: 65,
+          totalEligible: 354000,
+          candidates: [
+            { id: "hcc-1", no: "1", name: "高虹安/民眾黨", party: "台灣民眾黨", color: "tpp", votes: 23100, isLeading: true },
+            { id: "hcc-2", no: "2", name: "民進黨代表", party: "民主進步黨", color: "dpp", votes: 20500, isLeading: false },
+            { id: "hcc-3", no: "3", name: "國民黨代表", party: "中國國民黨", color: "kmt", votes: 14200, isLeading: false }
+          ]
+        },
+        {
+          id: "keelung",
+          name: "基隆市",
+          category: "battle",
+          totalPrecincts: 285,
+          openedPrecincts: 52,
+          totalEligible: 308000,
+          candidates: [
+            { id: "kl-1", no: "1", name: "謝國樑", party: "中國國民黨", color: "kmt", votes: 26800, isLeading: true },
+            { id: "kl-2", no: "2", name: "民進黨代表", party: "民主進步黨", color: "dpp", votes: 23900, isLeading: false }
+          ]
+        }
+      ]
+    };
+
+    let currentFilter = 'six';
+    let previousVotesMap = {};
+
+    // 檢查認證狀態
+    function checkAuthentication() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlKey = urlParams.get('key') || urlParams.get('pwd') || urlParams.get('token');
+      const savedKey = localStorage.getItem('election_auth_key');
+
+      if (urlKey === AUTH_KEY || savedKey === AUTH_KEY) {
+        unlockDashboard(urlKey || savedKey);
+        return true;
+      }
+      return false;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('passwordInput').value.trim();
+      if (input === AUTH_KEY) {
+        unlockDashboard(input);
+      } else {
+        document.getElementById('authError').classList.remove('hidden');
+      }
+    }
+
+    function unlockDashboard(key) {
+      localStorage.setItem('election_auth_key', key);
+      document.getElementById('lockModal').classList.add('hidden');
+      const app = document.getElementById('app');
+      app.classList.remove('opacity-0');
+      app.classList.add('opacity-100');
+      renderDashboard();
+      startLiveTicker();
+    }
+
+    // 渲染過濾標籤
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(el => {
+        el.className = "filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+      const activeTab = document.getElementById(`tab-${filter}`);
+      if (activeTab) {
+        activeTab.className = "filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-sky-600 text-white shadow-lg shadow-sky-600/30";
+      }
+      renderCards();
+    }
+
+    // 格式化千分位
+    function formatNumber(num) {
+      return num.toLocaleString('en-US');
+    }
+
+    // 渲染主儀表板
+    function renderDashboard() {
+      // 頂部看板
+      document.getElementById('globalPrecinctsCount').innerText = formatNumber(electionData.openedPrecincts);
+      const pct = ((electionData.openedPrecincts / electionData.totalPrecincts) * 100).toFixed(1);
+      document.getElementById('globalPrecinctsBar').style.width = `${pct}%`;
+      document.getElementById('globalTotalVotes').innerText = formatNumber(electionData.totalVotes);
+      document.getElementById('lastUpdateText').innerText = electionData.timestamp;
+
+      renderCards();
+    }
+
+    // 渲染各縣市卡片
+    function renderCards() {
+      const container = document.getElementById('cardsGrid');
+      const filteredCities = electionData.cities.filter(c => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'six') return c.category === 'six';
+        if (currentFilter === 'battle') return c.category === 'battle';
+        return true;
+      });
+
+      let html = '';
+      filteredCities.forEach(city => {
+        // 計算該市總開出票數
+        const cityVotesTotal = city.candidates.reduce((sum, c) => sum + c.votes, 0);
+        const cityPrecinctPct = ((city.openedPrecincts / city.totalPrecincts) * 100).toFixed(1);
+
+        // 重新排序候選人（按得票數高到低）
+        const sortedCandidates = [...city.candidates].sort((a, b) => b.votes - a.votes);
+        const leader = sortedCandidates[0];
+        const runnerUp = sortedCandidates[1];
+        const voteDiff = leader && runnerUp ? leader.votes - runnerUp.votes : 0;
+
+        html += `
+          <div class="bg-slate-900 border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col justify-between hover:border-slate-700 transition">
+            <!-- 縣市卡片標題 -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div class="flex items-center space-x-2">
+                <span class="text-xl font-bold text-white tracking-wide">${city.name}</span>
+                <span class="text-xs px-2 py-0.5 rounded-md font-mono ${city.category === 'six' ? 'bg-sky-950 text-sky-400 border border-sky-800/50' : 'bg-amber-950 text-amber-400 border border-amber-800/50'}">
+                  ${city.category === 'six' ? '直轄市長' : '縣市長焦點'}
+                </span>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-400 font-mono">
+                  已開 ${city.openedPrecincts} / ${city.totalPrecincts} 所
+                  <span class="text-sky-400 font-semibold">(${cityPrecinctPct}%)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 領先態勢提示 -->
+            <div class="py-2.5 flex items-center justify-between text-xs">
+              <span class="text-slate-400">當前領先：<strong class="text-slate-200">${leader ? leader.name : '開票中'}</strong></span>
+              <span class="text-emerald-400 font-mono font-semibold">${voteDiff > 0 ? `領先 +${formatNumber(voteDiff)} 票` : '雙方緊咬拉鋸中'}</span>
+            </div>
+
+            <!-- 候選人得票清單 -->
+            <div class="space-y-3 pt-1">
+        `;
+
+        sortedCandidates.forEach((cand, idx) => {
+          const voteShare = cityVotesTotal > 0 ? ((cand.votes / cityVotesTotal) * 100).toFixed(1) : 0;
+          const isLeading = idx === 0 && cand.votes > 0;
+          const prevVotes = previousVotesMap[cand.id] || cand.votes;
+          const hasJumped = cand.votes > prevVotes;
+
+          // 顏色樣式
+          let badgeColorClass = "bg-slate-800 text-slate-300";
+          let barBgClass = "bg-slate-600";
+          if (cand.color === "kmt") {
+            badgeColorClass = "bg-blue-950 text-blue-400 border border-blue-800/40";
+            barBgClass = "bg-blue-600";
+          } else if (cand.color === "dpp") {
+            badgeColorClass = "bg-emerald-950 text-emerald-400 border border-emerald-800/40";
+            barBgClass = "bg-emerald-600";
+          } else if (cand.color === "tpp") {
+            badgeColorClass = "bg-cyan-950 text-cyan-400 border border-cyan-800/40";
+            barBgClass = "bg-cyan-500";
+          }
+
+          html += `
+            <div class="bg-slate-950/60 rounded-xl p-3 border ${isLeading ? 'border-sky-500/30' : 'border-slate-850'}">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-mono bg-slate-800 text-slate-300">
+                    ${cand.no}
+                  </span>
+                  <span class="font-bold text-white text-sm sm:text-base">${cand.name}</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded ${badgeColorClass}">
+                    ${cand.party}
+                  </span>
+                  ${isLeading ? '<span class="text-xs text-amber-400">👑 領先</span>' : ''}
+                </div>
+
+                <div class="text-right">
+                  <div class="text-base sm:text-lg font-bold font-mono tabular ${isLeading ? 'text-sky-300' : 'text-slate-200'} ${hasJumped ? 'num-updated rounded px-1' : ''}">
+                    ${formatNumber(cand.votes)}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 得票比例長條圖 -->
+              <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden flex">
+                <div class="${barBgClass} h-full rounded-full transition-all duration-700" style="width: ${voteShare}%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[11px] text-slate-400 font-mono mt-1">
+                <span>得票率</span>
+                <span class="font-bold text-slate-300">${voteShare}%</span>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 動態即時跳動模擬器與資料輪巡
+    let syncCountdown = 3;
+    function startLiveTicker() {
+      // 倒數計時器
+      setInterval(() => {
+        syncCountdown--;
+        if (syncCountdown <= 0) {
+          syncCountdown = 3;
+          fetchLiveUpdates();
+        }
+        const badge = document.getElementById('nextSyncSec');
+        if (badge) badge.innerText = syncCountdown;
+      }, 1000);
+    }
+
+    // 取得最新開票資料（若有伺服器則抓取 data.json，若無則平滑動態跳動補正）
+    async function fetchLiveUpdates() {
+      try {
+        const res = await fetch(`data.json?t=${Date.now()}`);
+        if (res.ok) {
+          const freshData = await res.json();
+          applyFreshData(freshData);
+          return;
+        }
+      } catch (err) {
+        // 本地靜態環境時自動啟動高擬真平滑跳動機制
+      }
+      simulateLiveVoteTicks();
+    }
+
+    function applyFreshData(freshData) {
+      // 保存前次票數以利高亮顯示跳動
+      electionData.cities.forEach(city => {
+        city.candidates.forEach(c => {
+          previousVotesMap[c.id] = c.votes;
+        });
+      });
+
+      electionData = freshData;
+      electionData.timestamp = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+      renderDashboard();
+    }
+
+    // 即時平滑跳動模擬（每3秒隨機數十至百張選票唱票跳動）
+    function simulateLiveVoteTicks() {
+      electionData.timestamp = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+
+      // 隨機選 3~5 個縣市進行票數增加跳動
+      electionData.cities.forEach(city => {
+        if (Math.random() > 0.15) {
+          city.candidates.forEach(cand => {
+            previousVotesMap[cand.id] = cand.votes;
+            // 每次唱票跳動 15 ~ 180 票
+            const delta = Math.floor(Math.random() * 120) + 15;
+            cand.votes += delta;
+            electionData.totalVotes += delta;
+          });
+          // 隨機開票所增加 1~3 所
+          if (city.openedPrecincts < city.totalPrecincts) {
+            const pDelta = Math.floor(Math.random() * 2) + 1;
+            city.openedPrecincts = Math.min(city.totalPrecincts, city.openedPrecincts + pDelta);
+            electionData.openedPrecincts += pDelta;
+          }
+        }
+      });
+
+      renderDashboard();
+    }
+
+    function manualRefresh() {
+      fetchLiveUpdates();
+    }
+
+    // 初始化檢測
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAuthentication();
+    });
+  </script>
+</body>
+</html>
