@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:01:37",
+  "timestamp": "17:02:29",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 22,
-  "totalVotes": 4245467,
+  "openedPrecincts": 25,
+  "totalVotes": 4268236,
   "cities": [
     {
       "id": "台北市",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 315587,
+          "votes": 318335,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 265675,
+          "votes": 272123,
           "isLeading": false
         }
       ]
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 233927,
+          "votes": 238892,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 180992,
+          "votes": 185185,
           "isLeading": false
         }
       ]
@@ -92,7 +92,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 0,
+      "openedPrecincts": 1,
       "candidates": [
         {
           "id": "台中市-1",
@@ -119,11 +119,11 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 7,
+      "openedPrecincts": 8,
       "candidates": [
         {
-          "id": "台南市-1",
-          "no": "1",
+          "id": "台南市-2",
+          "no": "2",
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
@@ -131,8 +131,8 @@
           "isLeading": true
         },
         {
-          "id": "台南市-2",
-          "no": "2",
+          "id": "台南市-1",
+          "no": "1",
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
@@ -181,7 +181,7 @@
           "name": "謝國樑",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 21423,
+          "votes": 21469,
           "isLeading": true
         },
         {
@@ -190,7 +190,7 @@
           "name": "童子瑋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 19758,
+          "votes": 20342,
           "isLeading": false
         }
       ]
@@ -235,7 +235,7 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 37398,
+          "votes": 38120,
           "isLeading": true
         },
         {
@@ -244,7 +244,7 @@
           "name": "徐欣瑩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 25976,
+          "votes": 26833,
           "isLeading": false
         }
       ]
@@ -343,7 +343,7 @@
           "name": "張嘉郡",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 29800,
+          "votes": 30123,
           "isLeading": true
         },
         {
@@ -352,7 +352,7 @@
           "name": "劉建國",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 26987,
+          "votes": 29042,
           "isLeading": false
         }
       ]
@@ -389,7 +389,7 @@
       "name": "嘉義縣",
       "category": "battle",
       "totalPrecincts": 540,
-      "openedPrecincts": 1,
+      "openedPrecincts": 2,
       "candidates": [
         {
           "id": "嘉義縣-1",
@@ -579,15 +579,6 @@
           "color": "ind",
           "votes": 6934,
           "isLeading": false
-        },
-        {
-          "id": "金門縣-3",
-          "no": "3",
-          "name": "張國威",
-          "party": "無黨籍",
-          "color": "ind",
-          "votes": 1493,
-          "isLeading": false
         }
       ]
     },
@@ -604,7 +595,7 @@
           "name": "王忠銘",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 2211,
+          "votes": 2971,
           "isLeading": true
         },
         {
@@ -613,7 +604,7 @@
           "name": "曹爾元",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 1583,
+          "votes": 2144,
           "isLeading": false
         }
       ]
