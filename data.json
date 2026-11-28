@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:04:14",
+  "timestamp": "17:05:06",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 29,
-  "totalVotes": 4403231,
+  "totalVotes": 4445561,
   "cities": [
     {
       "id": "台北市",
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 488482,
+          "votes": 495538,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 466381,
+          "votes": 470042,
           "isLeading": false
         }
       ]
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 244377,
+          "votes": 248176,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 191039,
+          "votes": 196216,
           "isLeading": false
         }
       ]
@@ -100,7 +100,7 @@
           "name": "何欣純",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 293812,
+          "votes": 297823,
           "isLeading": true
         },
         {
@@ -109,7 +109,7 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 282451,
+          "votes": 287623,
           "isLeading": false
         }
       ]
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 186301,
+          "votes": 189725,
           "isLeading": true
         },
         {
@@ -136,7 +136,7 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 169376,
+          "votes": 170186,
           "isLeading": false
         }
       ]
@@ -289,7 +289,7 @@
           "name": "陳素月",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 80545,
+          "votes": 83463,
           "isLeading": true
         },
         {
@@ -298,7 +298,7 @@
           "name": "魏平政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 70336,
+          "votes": 71209,
           "isLeading": false
         }
       ]
@@ -316,7 +316,7 @@
           "name": "許淑華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 41299,
+          "votes": 44781,
           "isLeading": true
         },
         {
@@ -325,7 +325,7 @@
           "name": "温世政",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 27765,
+          "votes": 28236,
           "isLeading": false
         }
       ]
@@ -478,8 +478,17 @@
           "name": "張峻",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 10371,
+          "votes": 10674,
           "isLeading": true
+        },
+        {
+          "id": "花蓮縣-2",
+          "no": "2",
+          "name": "游淑貞",
+          "party": "國民黨",
+          "color": "kmt",
+          "votes": 10357,
+          "isLeading": false
         },
         {
           "id": "花蓮縣-3",
@@ -488,15 +497,6 @@
           "party": "無黨籍",
           "color": "ind",
           "votes": 10253,
-          "isLeading": false
-        },
-        {
-          "id": "花蓮縣-2",
-          "no": "2",
-          "name": "游淑貞",
-          "party": "國民黨",
-          "color": "kmt",
-          "votes": 10064,
           "isLeading": false
         }
       ]
@@ -595,7 +595,7 @@
           "name": "王忠銘",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 2971,
+          "votes": 3851,
           "isLeading": true
         },
         {
