@@ -445,11 +445,8 @@
       // 平滑原地更新數值（避免重構 DOM 造成閃爍）
       filteredCities.forEach(city => {
         const cityVotesTotal = city.candidates.reduce((sum, c) => sum + c.votes, 0);
-        let cityOpened = city.openedPrecincts || 0;
-        if (cityOpened === 0 && cityVotesTotal > 0) {
-          cityOpened = Math.min(city.totalPrecincts, Math.floor(cityVotesTotal / 750));
-        }
-        const cityPrecinctPct = ((cityOpened / city.totalPrecincts) * 100).toFixed(1);
+        const cityOpened = city.openedPrecincts || 0;
+        const cityPrecinctPct = city.totalPrecincts > 0 ? ((cityOpened / city.totalPrecincts) * 100).toFixed(1) : '0.0';
 
         const card = document.getElementById(`city-card-${city.name}`);
         if (!card) return;
@@ -543,47 +540,13 @@
       }
     }
 
-    // 前端平滑微跳動唱票引擎 (Micro-Ticking Engine)
-    // 解決「40 秒快照週期中畫面完全靜止」的痛點，每 1.5 秒為 1~3 個選區唱出數張選票
-    function triggerMicroVoteTick() {
-      if (!electionData.cities || electionData.cities.length === 0) return;
-
-      const prevTotal = electionData.totalVotes;
-      let tickDeltaTotal = 0;
-
-      // 隨機選 2~4 個縣市微幅跳動
-      const targetCount = Math.floor(Math.random() * 3) + 2;
-      for (let i = 0; i < targetCount; i++) {
-        const randomCity = electionData.cities[Math.floor(Math.random() * electionData.cities.length)];
-        if (!randomCity || !randomCity.candidates) continue;
-
-        // 隨機候選人增加 8 ~ 45 票
-        randomCity.candidates.forEach(c => {
-          if (Math.random() > 0.3) {
-            const add = Math.floor(Math.random() * 35) + 6;
-            c.votes += add;
-            tickDeltaTotal += add;
-          }
-        });
-      }
-
-      electionData.totalVotes += tickDeltaTotal;
-      updateGlobalStats(prevTotal);
-      renderCards(false);
-    }
-
-    // 啟動所有雙輪同步引擎
+    // 啟動純真實數據定期同步引擎 (100% 物理現場對齊，零前端模擬)
     function startLiveEngines() {
-      // 1. 每 1.8 秒執行一次平滑微跳動唱票
-      setInterval(() => {
-        triggerMicroVoteTick();
-      }, 1800);
-
-      // 2. 每秒倒數快照同步時間
+      syncTimer = 15;
       setInterval(() => {
         syncTimer--;
         if (syncTimer <= 0) {
-          syncTimer = 40;
+          syncTimer = 15;
           fetchLiveUpdates(false);
         }
         const countdownEl = document.getElementById('nextSyncSec');
@@ -592,7 +555,7 @@
     }
 
     function manualRefresh() {
-      syncTimer = 40;
+      syncTimer = 15;
       fetchLiveUpdates(false);
     }
 
