@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:38:05",
+  "timestamp": "17:38:57",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 328,
-  "totalVotes": 5499330,
+  "totalVotes": 5499429,
   "cities": [
     {
       "id": "台北市",
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 222118,
+          "votes": 222217,
           "isLeading": true
         },
         {
