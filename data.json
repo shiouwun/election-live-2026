@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:05:06",
+  "timestamp": "17:05:58",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 29,
-  "totalVotes": 4445561,
+  "totalVotes": 4472006,
   "cities": [
     {
       "id": "台北市",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 331945,
+          "votes": 334112,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 287934,
+          "votes": 289946,
           "isLeading": false
         }
       ]
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 495538,
+          "votes": 503395,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 470042,
+          "votes": 480993,
           "isLeading": false
         }
       ]
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 248176,
+          "votes": 249039,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 196216,
+          "votes": 197001,
           "isLeading": false
         }
       ]
@@ -122,8 +122,8 @@
       "openedPrecincts": 11,
       "candidates": [
         {
-          "id": "台南市-2",
-          "no": "2",
+          "id": "台南市-1",
+          "no": "1",
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
@@ -131,12 +131,12 @@
           "isLeading": true
         },
         {
-          "id": "台南市-1",
-          "no": "1",
+          "id": "台南市-2",
+          "no": "2",
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 170186,
+          "votes": 170337,
           "isLeading": false
         }
       ]
@@ -235,7 +235,7 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 40276,
+          "votes": 41243,
           "isLeading": true
         },
         {
@@ -604,7 +604,7 @@
           "name": "曹爾元",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 2144,
+          "votes": 2836,
           "isLeading": false
         }
       ]
