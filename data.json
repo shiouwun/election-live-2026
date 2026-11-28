@@ -1,17 +1,17 @@
 {
-  "timestamp": "17:37:13",
+  "timestamp": "17:38:05",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 310,
-  "totalVotes": 5486057,
+  "openedPrecincts": 328,
+  "totalVotes": 5499330,
   "cities": [
     {
       "id": "台北市",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 10,
+      "openedPrecincts": 11,
       "candidates": [
         {
           "id": "台北市-1",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 56,
+      "openedPrecincts": 58,
       "candidates": [
         {
           "id": "新北市-1",
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 555176,
+          "votes": 558371,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 540391,
+          "votes": 541183,
           "isLeading": false
         }
       ]
@@ -65,7 +65,7 @@
       "name": "桃園市",
       "category": "six",
       "totalPrecincts": 1479,
-      "openedPrecincts": 10,
+      "openedPrecincts": 12,
       "candidates": [
         {
           "id": "桃園市-1",
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 91,
+      "openedPrecincts": 98,
       "candidates": [
         {
           "id": "台南市-1",
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 222107,
+          "votes": 222118,
           "isLeading": true
         },
         {
@@ -136,7 +136,7 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 202204,
+          "votes": 202213,
           "isLeading": false
         }
       ]
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 67,
+      "openedPrecincts": 69,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -154,7 +154,7 @@
           "name": "賴瑞隆",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 343319,
+          "votes": 345120,
           "isLeading": true
         },
         {
@@ -163,7 +163,7 @@
           "name": "柯志恩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 299612,
+          "votes": 300154,
           "isLeading": false
         }
       ]
@@ -173,7 +173,7 @@
       "name": "基隆市",
       "category": "battle",
       "totalPrecincts": 288,
-      "openedPrecincts": 3,
+      "openedPrecincts": 4,
       "candidates": [
         {
           "id": "基隆市-2",
@@ -235,7 +235,7 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 56012,
+          "votes": 57832,
           "isLeading": true
         },
         {
@@ -244,7 +244,7 @@
           "name": "徐欣瑩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 37123,
+          "votes": 37656,
           "isLeading": false
         }
       ]
@@ -335,7 +335,7 @@
       "name": "雲林縣",
       "category": "battle",
       "totalPrecincts": 638,
-      "openedPrecincts": 0,
+      "openedPrecincts": 2,
       "candidates": [
         {
           "id": "雲林縣-2",
@@ -397,7 +397,7 @@
           "name": "蔡易餘",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 53221,
+          "votes": 53234,
           "isLeading": true
         },
         {
@@ -406,7 +406,7 @@
           "name": "吳品叡",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 42033,
+          "votes": 46590,
           "isLeading": false
         }
       ]
@@ -416,7 +416,7 @@
       "name": "屏東縣",
       "category": "battle",
       "totalPrecincts": 740,
-      "openedPrecincts": 1,
+      "openedPrecincts": 2,
       "candidates": [
         {
           "id": "屏東縣-1",
