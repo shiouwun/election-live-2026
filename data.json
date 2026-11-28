@@ -1,10 +1,10 @@
 {
-  "timestamp": "16:52:41",
+  "timestamp": "16:53:34",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 6,
-  "totalVotes": 3600898,
+  "openedPrecincts": 7,
+  "totalVotes": 3645806,
   "cities": [
     {
       "id": "台北市",
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 393386,
+          "votes": 406384,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 386932,
+          "votes": 388318,
           "isLeading": false
         }
       ]
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 191386,
+          "votes": 194397,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 145386,
+          "votes": 148026,
           "isLeading": false
         }
       ]
@@ -124,19 +124,19 @@
         {
           "id": "台南市-1",
           "no": "1",
-          "name": "謝龍介",
-          "party": "國民黨",
-          "color": "kmt",
-          "votes": 159238,
+          "name": "陳亭妃",
+          "party": "民進黨",
+          "color": "dpp",
+          "votes": 171223,
           "isLeading": true
         },
         {
           "id": "台南市-2",
           "no": "2",
-          "name": "陳亭妃",
-          "party": "民進黨",
-          "color": "dpp",
-          "votes": 152006,
+          "name": "謝龍介",
+          "party": "國民黨",
+          "color": "kmt",
+          "votes": 159956,
           "isLeading": false
         }
       ]
@@ -176,21 +176,21 @@
       "openedPrecincts": 0,
       "candidates": [
         {
-          "id": "基隆市-1",
-          "no": "1",
+          "id": "基隆市-2",
+          "no": "2",
           "name": "童子瑋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 14879,
+          "votes": 15167,
           "isLeading": true
         },
         {
-          "id": "基隆市-2",
-          "no": "2",
+          "id": "基隆市-1",
+          "no": "1",
           "name": "謝國樑",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 14418,
+          "votes": 15125,
           "isLeading": false
         }
       ]
@@ -208,7 +208,7 @@
           "name": "高虹安",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 25671,
+          "votes": 27161,
           "isLeading": true
         },
         {
@@ -235,7 +235,7 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 29657,
+          "votes": 30122,
           "isLeading": true
         },
         {
@@ -244,7 +244,7 @@
           "name": "徐欣瑩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 20156,
+          "votes": 21478,
           "isLeading": false
         }
       ]
@@ -316,7 +316,7 @@
           "name": "許淑華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 31560,
+          "votes": 32028,
           "isLeading": true
         },
         {
@@ -325,7 +325,7 @@
           "name": "温世政",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 20892,
+          "votes": 21090,
           "isLeading": false
         }
       ]
@@ -533,7 +533,7 @@
       "name": "澎湖縣",
       "category": "battle",
       "totalPrecincts": 121,
-      "openedPrecincts": 1,
+      "openedPrecincts": 2,
       "candidates": [
         {
           "id": "澎湖縣-1",
