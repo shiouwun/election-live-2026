@@ -1,0 +1,107 @@
+{
+  "timestamp": "16:10:00",
+  "totalPrecincts": 17649,
+  "openedPrecincts": 2420,
+  "totalVotes": 386500,
+  "cities": [
+    {
+      "id": "taipei",
+      "name": "台北市",
+      "category": "six",
+      "totalPrecincts": 1754,
+      "openedPrecincts": 280,
+      "totalEligible": 2043000,
+      "candidates": [
+        { "id": "tp-1", "no": "1", "name": "蔣萬安", "party": "中國國民黨", "color": "kmt", "votes": 95200, "isLeading": true },
+        { "id": "tp-2", "no": "2", "name": "民進黨候選人", "party": "民主進步黨", "color": "dpp", "votes": 81400, "isLeading": false },
+        { "id": "tp-3", "no": "3", "name": "民眾黨候選人", "party": "台灣民眾黨", "color": "tpp", "votes": 33100, "isLeading": false }
+      ]
+    },
+    {
+      "id": "newtaipei",
+      "name": "新北市",
+      "category": "six",
+      "totalPrecincts": 2663,
+      "openedPrecincts": 420,
+      "totalEligible": 3316000,
+      "candidates": [
+        { "id": "ntp-1", "no": "1", "name": "國民黨候選人", "party": "中國國民黨", "color": "kmt", "votes": 121500, "isLeading": true },
+        { "id": "ntp-2", "no": "2", "name": "蘇巧慧", "party": "民主進步黨", "color": "dpp", "votes": 105800, "isLeading": false },
+        { "id": "ntp-3", "no": "3", "name": "黃國昌", "party": "台灣民眾黨", "color": "tpp", "votes": 44600, "isLeading": false }
+      ]
+    },
+    {
+      "id": "taoyuan",
+      "name": "桃園市",
+      "category": "six",
+      "totalPrecincts": 1402,
+      "openedPrecincts": 240,
+      "totalEligible": 1825000,
+      "candidates": [
+        { "id": "ty-1", "no": "1", "name": "張善政", "party": "中國國民黨", "color": "kmt", "votes": 84200, "isLeading": true },
+        { "id": "ty-2", "no": "2", "name": "民進黨代表", "party": "民主進步黨", "color": "dpp", "votes": 68900, "isLeading": false }
+      ]
+    },
+    {
+      "id": "taichung",
+      "name": "台中市",
+      "category": "six",
+      "totalPrecincts": 1880,
+      "openedPrecincts": 310,
+      "totalEligible": 2274000,
+      "candidates": [
+        { "id": "tc-1", "no": "1", "name": "國民黨代表", "party": "中國國民黨", "color": "kmt", "votes": 102400, "isLeading": true },
+        { "id": "tc-2", "no": "2", "name": "何欣純", "party": "民主進步黨", "color": "dpp", "votes": 94800, "isLeading": false }
+      ]
+    },
+    {
+      "id": "tainan",
+      "name": "台南市",
+      "category": "six",
+      "totalPrecincts": 1540,
+      "openedPrecincts": 260,
+      "totalEligible": 1548000,
+      "candidates": [
+        { "id": "tn-1", "no": "1", "name": "民進黨代表", "party": "民主進步黨", "color": "dpp", "votes": 91500, "isLeading": true },
+        { "id": "tn-2", "no": "2", "name": "謝龍介", "party": "中國國民黨", "color": "kmt", "votes": 82600, "isLeading": false }
+      ]
+    },
+    {
+      "id": "kaohsiung",
+      "name": "高雄市",
+      "category": "six",
+      "totalPrecincts": 2022,
+      "openedPrecincts": 340,
+      "totalEligible": 2299000,
+      "candidates": [
+        { "id": "kh-1", "no": "1", "name": "民進黨代表", "party": "民主進步黨", "color": "dpp", "votes": 112800, "isLeading": true },
+        { "id": "kh-2", "no": "2", "name": "柯志恩", "party": "中國國民黨", "color": "kmt", "votes": 93400, "isLeading": false }
+      ]
+    },
+    {
+      "id": "hsinchu_city",
+      "name": "新竹市",
+      "category": "battle",
+      "totalPrecincts": 356,
+      "openedPrecincts": 78,
+      "totalEligible": 354000,
+      "candidates": [
+        { "id": "hcc-1", "no": "1", "name": "高虹安/民眾黨", "party": "台灣民眾黨", "color": "tpp", "votes": 25400, "isLeading": true },
+        { "id": "hcc-2", "no": "2", "name": "民進黨代表", "party": "民主進步黨", "color": "dpp", "votes": 22100, "isLeading": false },
+        { "id": "hcc-3", "no": "3", "name": "國民黨代表", "party": "中國國民黨", "color": "kmt", "votes": 15600, "isLeading": false }
+      ]
+    },
+    {
+      "id": "keelung",
+      "name": "基隆市",
+      "category": "battle",
+      "totalPrecincts": 285,
+      "openedPrecincts": 62,
+      "totalEligible": 308000,
+      "candidates": [
+        { "id": "kl-1", "no": "1", "name": "謝國樑", "party": "中國國民黨", "color": "kmt", "votes": 28900, "isLeading": true },
+        { "id": "kl-2", "no": "2", "name": "民進黨代表", "party": "民主進步黨", "color": "dpp", "votes": 25800, "isLeading": false }
+      ]
+    }
+  ]
+}
