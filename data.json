@@ -1,16 +1,16 @@
 {
-  "timestamp": "16:34:23",
+  "timestamp": "16:38:51",
   "source": "中央選舉委員會 115年地方公職人員計票系統",
   "totalPrecincts": 17649,
-  "openedPrecincts": 3113,
-  "totalVotes": 406679,
+  "openedPrecincts": 3838,
+  "totalVotes": 507828,
   "cities": [
     {
       "id": "taipei",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1754,
-      "openedPrecincts": 366,
+      "openedPrecincts": 474,
       "totalEligible": 2043000,
       "candidates": [
         {
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 32626,
+          "votes": 38477,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 25958,
+          "votes": 30633,
           "isLeading": false
         },
         {
@@ -37,7 +37,7 @@
           "name": "郭璽",
           "party": "麻將最大黨",
           "color": "ind",
-          "votes": 11531,
+          "votes": 15973,
           "isLeading": false
         }
       ]
@@ -47,7 +47,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2663,
-      "openedPrecincts": 445,
+      "openedPrecincts": 547,
       "totalEligible": 3316000,
       "candidates": [
         {
@@ -56,7 +56,7 @@
           "name": "李四川",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 40466,
+          "votes": 46106,
           "isLeading": true
         },
         {
@@ -65,7 +65,7 @@
           "name": "蘇巧慧",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 34247,
+          "votes": 38636,
           "isLeading": false
         },
         {
@@ -74,7 +74,7 @@
           "name": "蘇輝湟",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 12011,
+          "votes": 16612,
           "isLeading": false
         }
       ]
@@ -84,7 +84,7 @@
       "name": "桃園市",
       "category": "six",
       "totalPrecincts": 1402,
-      "openedPrecincts": 361,
+      "openedPrecincts": 473,
       "totalEligible": 1825000,
       "candidates": [
         {
@@ -93,7 +93,7 @@
           "name": "張善政",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 31026,
+          "votes": 36220,
           "isLeading": true
         },
         {
@@ -102,7 +102,7 @@
           "name": "黃世杰",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 25357,
+          "votes": 29886,
           "isLeading": false
         }
       ]
@@ -112,7 +112,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1880,
-      "openedPrecincts": 400,
+      "openedPrecincts": 514,
       "totalEligible": 2274000,
       "candidates": [
         {
@@ -121,7 +121,7 @@
           "name": "江啟臣",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 35448,
+          "votes": 41741,
           "isLeading": true
         },
         {
@@ -130,7 +130,7 @@
           "name": "何欣純",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 30679,
+          "votes": 35466,
           "isLeading": false
         },
         {
@@ -139,7 +139,7 @@
           "name": "洪麗華",
           "party": "司法正義黨",
           "color": "ind",
-          "votes": 11168,
+          "votes": 15540,
           "isLeading": false
         }
       ]
@@ -149,7 +149,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1540,
-      "openedPrecincts": 400,
+      "openedPrecincts": 505,
       "totalEligible": 1548000,
       "candidates": [
         {
@@ -158,7 +158,7 @@
           "name": "陳亭妃",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 35428,
+          "votes": 40934,
           "isLeading": true
         },
         {
@@ -167,7 +167,7 @@
           "name": "謝龍介",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 28824,
+          "votes": 33248,
           "isLeading": false
         }
       ]
@@ -177,7 +177,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2022,
-      "openedPrecincts": 398,
+      "openedPrecincts": 518,
       "totalEligible": 2299000,
       "candidates": [
         {
@@ -186,7 +186,7 @@
           "name": "賴瑞隆",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 36606,
+          "votes": 42876,
           "isLeading": true
         },
         {
@@ -195,7 +195,7 @@
           "name": "柯志恩",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 30843,
+          "votes": 36137,
           "isLeading": false
         }
       ]
@@ -214,7 +214,7 @@
           "name": "謝國樑",
           "party": "中國國民黨",
           "color": "kmt",
-          "votes": 20542,
+          "votes": 26095,
           "isLeading": true
         },
         {
@@ -223,7 +223,7 @@
           "name": "童子瑋",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 16729,
+          "votes": 21409,
           "isLeading": false
         }
       ]
@@ -233,7 +233,7 @@
       "name": "新竹市",
       "category": "battle",
       "totalPrecincts": 356,
-      "openedPrecincts": 293,
+      "openedPrecincts": 356,
       "totalEligible": 354000,
       "candidates": [
         {
@@ -242,7 +242,7 @@
           "name": "高虹安",
           "party": "無黨籍",
           "color": "tpp",
-          "votes": 19502,
+          "votes": 25456,
           "isLeading": true
         },
         {
@@ -251,7 +251,7 @@
           "name": "莊競程",
           "party": "民主進步黨",
           "color": "dpp",
-          "votes": 16691,
+          "votes": 20793,
           "isLeading": false
         },
         {
@@ -260,7 +260,7 @@
           "name": "何志勇",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 12277,
+          "votes": 16870,
           "isLeading": false
         }
       ]
