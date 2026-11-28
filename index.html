@@ -311,11 +311,7 @@
       }
 
       // 開票所估算 (若回傳為0，依已開票數估算已開所數)
-      let opened = electionData.openedPrecincts || 0;
-      if (opened === 0 && electionData.totalVotes > 0) {
-        // 全台平均一所約 800~1000 票
-        opened = Math.min(electionData.totalPrecincts, Math.floor(electionData.totalVotes / 750));
-      }
+      const opened = electionData.openedPrecincts || 0;
       document.getElementById('globalPrecinctsCount').innerText = formatNumber(opened);
       const pct = ((opened / (electionData.totalPrecincts || 17649)) * 100).toFixed(1);
       document.getElementById('globalPrecinctsBar').style.width = `${pct}%`;
