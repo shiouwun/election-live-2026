@@ -1,10 +1,10 @@
 {
-  "timestamp": "18:00:15",
+  "timestamp": "18:01:12",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 1136,
-  "totalVotes": 5731108,
+  "totalVotes": 5731125,
   "cities": [
     {
       "id": "台北市",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 384033,
+          "votes": 384046,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 337201,
+          "votes": 337205,
           "isLeading": false
         }
       ]
