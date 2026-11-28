@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:18:58",
+  "timestamp": "17:19:52",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 94,
-  "totalVotes": 4997634,
+  "totalVotes": 5035241,
   "cities": [
     {
       "id": "台北市",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 371133,
+          "votes": 373886,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 321337,
+          "votes": 322366,
           "isLeading": false
         }
       ]
@@ -109,7 +109,7 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 335681,
+          "votes": 337812,
           "isLeading": false
         }
       ]
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 205349,
+          "votes": 205459,
           "isLeading": true
         },
         {
@@ -136,7 +136,7 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 182047,
+          "votes": 182071,
           "isLeading": false
         }
       ]
@@ -262,7 +262,7 @@
           "name": "鍾東錦",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 67319,
+          "votes": 87225,
           "isLeading": true
         },
         {
@@ -271,7 +271,7 @@
           "name": "陳品安",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 43325,
+          "votes": 54979,
           "isLeading": false
         }
       ]
