@@ -1,10 +1,10 @@
 {
-  "timestamp": "17:29:59",
+  "timestamp": "17:30:52",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 202,
-  "totalVotes": 5314516,
+  "totalVotes": 5345772,
   "cities": [
     {
       "id": "台北市",
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 259903,
+          "votes": 267991,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 208881,
+          "votes": 216039,
           "isLeading": false
         }
       ]
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 217361,
+          "votes": 222033,
           "isLeading": true
         },
         {
@@ -136,7 +136,7 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 202088,
+          "votes": 202116,
           "isLeading": false
         }
       ]
@@ -176,21 +176,21 @@
       "openedPrecincts": 1,
       "candidates": [
         {
-          "id": "基隆市-2",
-          "no": "2",
+          "id": "基隆市-1",
+          "no": "1",
           "name": "童子瑋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 32387,
+          "votes": 32843,
           "isLeading": true
         },
         {
-          "id": "基隆市-1",
-          "no": "1",
+          "id": "基隆市-2",
+          "no": "2",
           "name": "謝國樑",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 29678,
+          "votes": 31071,
           "isLeading": false
         }
       ]
@@ -235,7 +235,7 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 54028,
+          "votes": 55121,
           "isLeading": true
         },
         {
@@ -289,7 +289,7 @@
           "name": "陳素月",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 141029,
+          "votes": 143477,
           "isLeading": true
         },
         {
@@ -316,7 +316,7 @@
           "name": "許淑華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 62388,
+          "votes": 68091,
           "isLeading": true
         },
         {
@@ -343,7 +343,7 @@
           "name": "張嘉郡",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 35980,
+          "votes": 36007,
           "isLeading": true
         },
         {
@@ -352,7 +352,7 @@
           "name": "劉建國",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 34401,
+          "votes": 34591,
           "isLeading": false
         }
       ]
