@@ -1,10 +1,10 @@
 {
-  "timestamp": "18:10:04",
+  "timestamp": "18:10:57",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 1804,
-  "totalVotes": 5798938,
+  "totalVotes": 5799550,
   "cities": [
     {
       "id": "台北市",
@@ -523,7 +523,7 @@
           "name": "陳瑩",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 22848,
+          "votes": 23460,
           "isLeading": false
         }
       ]
