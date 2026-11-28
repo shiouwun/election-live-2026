@@ -1,10 +1,10 @@
 {
-  "timestamp": "16:54:26",
+  "timestamp": "16:55:19",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 7,
-  "totalVotes": 3675296,
+  "totalVotes": 3699815,
   "cities": [
     {
       "id": "台北市",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 263225,
+          "votes": 271266,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 237338,
+          "votes": 240094,
           "isLeading": false
         }
       ]
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 198299,
+          "votes": 199482,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 151192,
+          "votes": 153329,
           "isLeading": false
         }
       ]
@@ -289,7 +289,7 @@
           "name": "陳素月",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 60121,
+          "votes": 63287,
           "isLeading": true
         },
         {
@@ -298,7 +298,7 @@
           "name": "魏平政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 54388,
+          "votes": 56091,
           "isLeading": false
         }
       ]
@@ -424,7 +424,7 @@
           "name": "周春米",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 50331,
+          "votes": 53411,
           "isLeading": true
         },
         {
@@ -514,7 +514,7 @@
           "name": "吳秀華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 11489,
+          "votes": 12734,
           "isLeading": true
         },
         {
@@ -523,7 +523,7 @@
           "name": "陳瑩",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 6934,
+          "votes": 8142,
           "isLeading": false
         }
       ]
