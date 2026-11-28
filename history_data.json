@@ -1,0 +1,172 @@
+{
+  "mayoral": {
+    "2022": {
+      "totalVotes": 11490975,
+      "parties": [
+        {
+          "party": "國民黨",
+          "seats": 14,
+          "votes": 5761851,
+          "percent": 50.14,
+          "color": "kmt"
+        },
+        {
+          "party": "民進黨",
+          "seats": 5,
+          "votes": 4776258,
+          "percent": 41.57,
+          "color": "dpp"
+        },
+        {
+          "party": "無黨籍",
+          "seats": 2,
+          "votes": 783407,
+          "percent": 6.82,
+          "color": "ind"
+        },
+        {
+          "party": "民眾黨",
+          "seats": 1,
+          "votes": 169459,
+          "percent": 1.47,
+          "color": "tpp"
+        }
+      ]
+    },
+    "2026": {
+      "totalVotes": 12531109,
+      "parties": [
+        {
+          "party": "國民黨",
+          "seats": 11,
+          "votes": 5874805,
+          "percent": 46.88,
+          "color": "kmt",
+          "diffSeats": -3,
+          "diffPct": -3.26
+        },
+        {
+          "party": "民進黨",
+          "seats": 10,
+          "votes": 6017850,
+          "percent": 48.02,
+          "color": "dpp",
+          "diffSeats": 5,
+          "diffPct": 6.45
+        },
+        {
+          "party": "無黨籍",
+          "seats": 1,
+          "votes": 547587,
+          "percent": 4.37,
+          "color": "ind",
+          "diffSeats": -1,
+          "diffPct": -2.45
+        },
+        {
+          "party": "民眾黨",
+          "seats": 0,
+          "votes": 55364,
+          "percent": 0.44,
+          "color": "tpp",
+          "diffSeats": -1,
+          "diffPct": -1.03
+        }
+      ]
+    }
+  },
+  "council": {
+    "2022": {
+      "totalSeats": 910,
+      "totalVotes": 11408183,
+      "parties": [
+        {
+          "party": "國民黨",
+          "seats": 368,
+          "votes": 4306343,
+          "percent": 37.75,
+          "color": "kmt"
+        },
+        {
+          "party": "民進黨",
+          "seats": 277,
+          "votes": 3796575,
+          "percent": 33.28,
+          "color": "dpp"
+        },
+        {
+          "party": "無黨籍",
+          "seats": 226,
+          "votes": 2246798,
+          "percent": 19.69,
+          "color": "ind"
+        },
+        {
+          "party": "民眾黨",
+          "seats": 14,
+          "votes": 456627,
+          "percent": 4.0,
+          "color": "tpp"
+        },
+        {
+          "party": "時代力量",
+          "seats": 6,
+          "votes": 177666,
+          "percent": 1.56,
+          "color": "npp"
+        }
+      ]
+    },
+    "2026": {
+      "totalSeats": 919,
+      "totalVotes": 12431958,
+      "parties": [
+        {
+          "party": "國民黨",
+          "seats": 345,
+          "votes": 4575342,
+          "percent": 36.8,
+          "color": "kmt",
+          "diffSeats": -23,
+          "diffPct": -0.95
+        },
+        {
+          "party": "民進黨",
+          "seats": 308,
+          "votes": 4839245,
+          "percent": 38.93,
+          "color": "dpp",
+          "diffSeats": 31,
+          "diffPct": 5.65
+        },
+        {
+          "party": "無黨籍",
+          "seats": 221,
+          "votes": 2182240,
+          "percent": 17.55,
+          "color": "ind",
+          "diffSeats": -5,
+          "diffPct": -2.14
+        },
+        {
+          "party": "民眾黨",
+          "seats": 34,
+          "votes": 603095,
+          "percent": 4.85,
+          "color": "tpp",
+          "diffSeats": 20,
+          "diffPct": 0.85
+        },
+        {
+          "party": "時代力量",
+          "seats": 4,
+          "votes": 50315,
+          "percent": 0.4,
+          "color": "npp",
+          "diffSeats": -2,
+          "diffPct": -1.16
+        }
+      ]
+    }
+  }
+}
