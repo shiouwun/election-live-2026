@@ -1,9 +1,9 @@
 {
-  "timestamp": "17:50:29",
+  "timestamp": "17:51:22",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 674,
+  "openedPrecincts": 707,
   "totalVotes": 5637644,
   "cities": [
     {
@@ -11,7 +11,7 @@
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 33,
+      "openedPrecincts": 35,
       "candidates": [
         {
           "id": "台北市-1",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 105,
+      "openedPrecincts": 108,
       "candidates": [
         {
           "id": "新北市-1",
@@ -65,7 +65,7 @@
       "name": "桃園市",
       "category": "six",
       "totalPrecincts": 1479,
-      "openedPrecincts": 37,
+      "openedPrecincts": 40,
       "candidates": [
         {
           "id": "桃園市-1",
@@ -92,7 +92,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 55,
+      "openedPrecincts": 60,
       "candidates": [
         {
           "id": "台中市-1",
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 167,
+      "openedPrecincts": 174,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 171,
+      "openedPrecincts": 182,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -173,7 +173,7 @@
       "name": "基隆市",
       "category": "battle",
       "totalPrecincts": 288,
-      "openedPrecincts": 8,
+      "openedPrecincts": 9,
       "candidates": [
         {
           "id": "基隆市-1",
@@ -389,7 +389,7 @@
       "name": "嘉義縣",
       "category": "battle",
       "totalPrecincts": 540,
-      "openedPrecincts": 17,
+      "openedPrecincts": 18,
       "candidates": [
         {
           "id": "嘉義縣-1",
