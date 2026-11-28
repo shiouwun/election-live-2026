@@ -1,10 +1,10 @@
 {
-  "timestamp": "16:48:09",
+  "timestamp": "16:49:02",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
   "openedPrecincts": 2,
-  "totalVotes": 3074223,
+  "totalVotes": 3134729,
   "cities": [
     {
       "id": "台北市",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 228004,
+          "votes": 241162,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 200021,
+          "votes": 202337,
           "isLeading": false
         }
       ]
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 336293,
+          "votes": 342093,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 321459,
+          "votes": 328647,
           "isLeading": false
         }
       ]
@@ -73,7 +73,7 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 161892,
+          "votes": 168037,
           "isLeading": true
         },
         {
@@ -82,7 +82,7 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 121027,
+          "votes": 124792,
           "isLeading": false
         }
       ]
@@ -154,7 +154,7 @@
           "name": "賴瑞隆",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 236129,
+          "votes": 242987,
           "isLeading": true
         },
         {
@@ -163,7 +163,7 @@
           "name": "柯志恩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 218734,
+          "votes": 220542,
           "isLeading": false
         }
       ]
@@ -181,7 +181,7 @@
           "name": "謝國樑",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 13533,
+          "votes": 13748,
           "isLeading": true
         },
         {
@@ -190,7 +190,7 @@
           "name": "童子瑋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 13078,
+          "votes": 13576,
           "isLeading": false
         }
       ]
@@ -208,7 +208,7 @@
           "name": "高虹安",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 22112,
+          "votes": 25671,
           "isLeading": true
         },
         {
@@ -367,19 +367,19 @@
         {
           "id": "嘉義市-1",
           "no": "1",
-          "name": "王美惠",
-          "party": "民進黨",
-          "color": "dpp",
-          "votes": 13161,
+          "name": "張啓楷",
+          "party": "民眾黨",
+          "color": "tpp",
+          "votes": 18911,
           "isLeading": true
         },
         {
           "id": "嘉義市-2",
           "no": "2",
-          "name": "張啓楷",
-          "party": "民眾黨",
-          "color": "tpp",
-          "votes": 12341,
+          "name": "王美惠",
+          "party": "民進黨",
+          "color": "dpp",
+          "votes": 14310,
           "isLeading": false
         }
       ]
@@ -397,7 +397,7 @@
           "name": "蔡易餘",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 16690,
+          "votes": 18167,
           "isLeading": true
         },
         {
