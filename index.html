@@ -285,36 +285,25 @@
       return num.toLocaleString('en-US');
     }
 
-    // 密碼驗證
+    // 密碼驗證 (已全域免密碼開放，直接進入)
     function checkAuthentication() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlKey = urlParams.get('key') || urlParams.get('pwd') || urlParams.get('token');
-      const savedKey = localStorage.getItem('election_auth_key');
-
-      if (urlKey === AUTH_KEY || savedKey === AUTH_KEY) {
-        unlockDashboard(urlKey || savedKey);
-        return true;
-      }
-      return false;
+      unlockDashboard();
+      return true;
     }
 
     function handleAuthSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('passwordInput').value.trim();
-      if (input === AUTH_KEY) {
-        unlockDashboard(input);
-      } else {
-        document.getElementById('authError').classList.remove('hidden');
-      }
+      if (e) e.preventDefault();
+      unlockDashboard();
     }
 
-    function unlockDashboard(key) {
-      localStorage.setItem('election_auth_key', key);
-      document.getElementById('lockModal').classList.add('hidden');
+    function unlockDashboard() {
+      const modal = document.getElementById('lockModal');
+      if (modal) modal.classList.add('hidden');
       const app = document.getElementById('app');
-      app.classList.remove('opacity-0');
-      app.classList.add('opacity-100');
-      
+      if (app) {
+        app.classList.remove('opacity-0');
+        app.classList.add('opacity-100');
+      }
       fetchLiveUpdates(true);
       startLiveEngines();
     }
