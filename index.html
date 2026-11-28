@@ -188,6 +188,33 @@
           <span>🗺️ 全台總覽</span>
           <span class="text-[10px] px-1.5 py-0.2 bg-slate-700 rounded-full font-mono">22</span>
         </button>
+        <button onclick="setFilter('map')" id="tab-map" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5">
+          <span>🎨 全台政黨版圖</span>
+          <span class="text-[10px] px-1.5 py-0.2 bg-purple-900/60 text-purple-300 rounded-full font-mono border border-purple-700/40">NEW</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 全台政黨地圖區塊 (Map Section) -->
+    <div id="mapSection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-center">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎨</span>
+            <div class="text-left">
+              <h2 class="text-base font-bold text-white">2026 全台縣市長各政黨領先地圖</h2>
+              <p class="text-xs text-slate-400">中選會官方即時同步 ‧ 藍綠白紫四色直觀分佈</p>
+            </div>
+          </div>
+          <a href="taiwan_election_map.png" target="_blank" class="px-3 py-1.5 bg-sky-600/20 hover:bg-sky-600/40 text-sky-400 border border-sky-500/30 rounded-lg text-xs font-medium transition">
+            開啟原圖 ↗
+          </a>
+        </div>
+        <div class="relative inline-block max-w-full">
+          <a href="taiwan_election_map.png" target="_blank">
+            <img id="taiwanMapImg" src="taiwan_election_map.png" alt="2026 全台九合一縣市長政黨領先地圖" class="max-w-full sm:max-w-2xl mx-auto rounded-xl shadow-2xl border border-slate-700/60 hover:opacity-95 transition">
+          </a>
+        </div>
       </div>
     </div>
 
@@ -298,7 +325,19 @@
       if (activeTab) {
         activeTab.className = "filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-sky-600 text-white shadow-lg shadow-sky-600/30 flex items-center gap-1.5";
       }
-      renderCards(false);
+
+      const mapSection = document.getElementById('mapSection');
+      const cardsGrid = document.getElementById('cardsGrid');
+      if (filter === 'map') {
+        if (mapSection) mapSection.classList.remove('hidden');
+        if (cardsGrid) cardsGrid.classList.add('hidden');
+        const mapImg = document.getElementById('taiwanMapImg');
+        if (mapImg) mapImg.src = `taiwan_election_map.png?t=${Date.now()}`;
+      } else {
+        if (mapSection) mapSection.classList.add('hidden');
+        if (cardsGrid) cardsGrid.classList.remove('hidden');
+        renderCards(false);
+      }
     }
 
     // 更新頂部總覽看板
