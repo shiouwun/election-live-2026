@@ -1,10 +1,10 @@
 {
-  "timestamp": "19:30:14",
+  "timestamp": "22:00:39",
   "source": "聯合新聞網 2026九合一官方即時 API（votecounting_first）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 11523,
-  "totalVotes": 8325403,
+  "openedPrecincts": 18121,
+  "totalVotes": 10127126,
   "cities": [
     {
       "id": "台北市",
@@ -12,7 +12,7 @@
       "code": "tpc",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 1240,
+      "openedPrecincts": 1789,
       "candidates": [
         {
           "id": "台北市-1",
@@ -20,9 +20,9 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 565546,
-          "cec_votes": 527701,
-          "cts_votes": 501798,
+          "votes": 674243,
+          "cec_votes": 780883,
+          "cts_votes": 668779,
           "isLeading": true
         },
         {
@@ -31,9 +31,9 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 481776,
-          "cec_votes": 446120,
-          "cts_votes": 430712,
+          "votes": 570134,
+          "cec_votes": 664091,
+          "cts_votes": 565282,
           "isLeading": false
         }
       ]
@@ -44,7 +44,7 @@
       "code": "ntpc",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 1725,
+      "openedPrecincts": 2727,
       "candidates": [
         {
           "id": "新北市-1",
@@ -52,9 +52,9 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 781269,
-          "cec_votes": 650286,
-          "cts_votes": 550719,
+          "votes": 914061,
+          "cec_votes": 1120054,
+          "cts_votes": 903840,
           "isLeading": true
         },
         {
@@ -63,9 +63,9 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 757215,
-          "cec_votes": 626259,
-          "cts_votes": 530173,
+          "votes": 872957,
+          "cec_votes": 1054966,
+          "cts_votes": 866578,
           "isLeading": false
         }
       ]
@@ -76,7 +76,7 @@
       "code": "tyh",
       "category": "six",
       "totalPrecincts": 1479,
-      "openedPrecincts": 974,
+      "openedPrecincts": 1479,
       "candidates": [
         {
           "id": "桃園市-1",
@@ -84,9 +84,9 @@
           "name": "張善政",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 355234,
-          "cec_votes": 412949,
-          "cts_votes": 343096,
+          "votes": 562558,
+          "cec_votes": 647498,
+          "cts_votes": 560173,
           "isLeading": true
         },
         {
@@ -95,9 +95,9 @@
           "name": "黃世杰",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 283663,
-          "cec_votes": 329346,
-          "cts_votes": 272920,
+          "votes": 444821,
+          "cec_votes": 515453,
+          "cts_votes": 442943,
           "isLeading": false
         }
       ]
@@ -108,7 +108,7 @@
       "code": "tcc",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 1462,
+      "openedPrecincts": 1980,
       "candidates": [
         {
           "id": "台中市-1",
@@ -116,9 +116,9 @@
           "name": "何欣純",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 535392,
-          "cec_votes": 546490,
-          "cts_votes": 535392,
+          "votes": 697813,
+          "cec_votes": 776311,
+          "cts_votes": 692757,
           "isLeading": true
         },
         {
@@ -127,9 +127,9 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 516328,
-          "cec_votes": 526688,
-          "cts_votes": 516328,
+          "votes": 669342,
+          "cec_votes": 741230,
+          "cts_votes": 665056,
           "isLeading": false
         }
       ]
@@ -140,7 +140,7 @@
       "code": "tnh",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 1314,
+      "openedPrecincts": 1563,
       "candidates": [
         {
           "id": "台南市-1",
@@ -148,9 +148,9 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 415078,
-          "cec_votes": 421070,
-          "cts_votes": 415078,
+          "votes": 492152,
+          "cec_votes": 521419,
+          "cts_votes": 489367,
           "isLeading": true
         },
         {
@@ -159,9 +159,9 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 352588,
-          "cec_votes": 357333,
-          "cts_votes": 352588,
+          "votes": 416993,
+          "cec_votes": 444098,
+          "cts_votes": 416663,
           "isLeading": false
         }
       ]
@@ -172,7 +172,7 @@
       "code": "khc",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 1784,
+      "openedPrecincts": 2088,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -180,9 +180,9 @@
           "name": "賴瑞隆",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 604898,
-          "cec_votes": 647728,
-          "cts_votes": 604898,
+          "votes": 743827,
+          "cec_votes": 774746,
+          "cts_votes": 740841,
           "isLeading": true
         },
         {
@@ -191,9 +191,9 @@
           "name": "柯志恩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 520184,
-          "cec_votes": 557293,
-          "cts_votes": 520184,
+          "votes": 640068,
+          "cec_votes": 670319,
+          "cts_votes": 637412,
           "isLeading": false
         }
       ]
@@ -204,7 +204,7 @@
       "code": "ntc",
       "category": "battle",
       "totalPrecincts": 496,
-      "openedPrecincts": 220,
+      "openedPrecincts": 488,
       "candidates": [
         {
           "id": "南投縣-1",
@@ -212,9 +212,9 @@
           "name": "許淑華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 88462,
-          "cec_votes": 61968,
-          "cts_votes": 84357,
+          "votes": 97126,
+          "cec_votes": 165859,
+          "cts_votes": 96353,
           "isLeading": true
         },
         {
@@ -223,9 +223,9 @@
           "name": "温世政",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 51975,
-          "cec_votes": 34315,
-          "cts_votes": 49720,
+          "votes": 55886,
+          "cec_votes": 99682,
+          "cts_votes": 55330,
           "isLeading": false
         }
       ]
@@ -236,7 +236,7 @@
       "code": "tth",
       "category": "battle",
       "totalPrecincts": 236,
-      "openedPrecincts": 86,
+      "openedPrecincts": 229,
       "candidates": [
         {
           "id": "台東縣-1",
@@ -245,7 +245,7 @@
           "party": "國民黨",
           "color": "kmt",
           "votes": 47655,
-          "cec_votes": 17996,
+          "cec_votes": 65803,
           "cts_votes": 41318,
           "isLeading": true
         },
@@ -256,7 +256,7 @@
           "party": "民進黨",
           "color": "dpp",
           "votes": 29622,
-          "cec_votes": 9916,
+          "cec_votes": 38825,
           "cts_votes": 26054,
           "isLeading": false
         }
@@ -268,7 +268,7 @@
       "code": "cic",
       "category": "battle",
       "totalPrecincts": 221,
-      "openedPrecincts": 170,
+      "openedPrecincts": 221,
       "candidates": [
         {
           "id": "嘉義市-1",
@@ -276,9 +276,9 @@
           "name": "王美惠",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 50187,
-          "cec_votes": 52071,
-          "cts_votes": 50187,
+          "votes": 66145,
+          "cec_votes": 69815,
+          "cts_votes": 65769,
           "isLeading": true
         },
         {
@@ -287,9 +287,9 @@
           "name": "張啓楷",
           "party": "民眾黨",
           "color": "tpp",
-          "votes": 40702,
-          "cec_votes": 42026,
-          "cts_votes": 40702,
+          "votes": 52464,
+          "cec_votes": 55364,
+          "cts_votes": 52256,
           "isLeading": false
         }
       ]
@@ -300,7 +300,7 @@
       "code": "cih",
       "category": "battle",
       "totalPrecincts": 540,
-      "openedPrecincts": 326,
+      "openedPrecincts": 538,
       "candidates": [
         {
           "id": "嘉義縣-1",
@@ -308,9 +308,9 @@
           "name": "蔡易餘",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 86699,
-          "cec_votes": 74086,
-          "cts_votes": 69486,
+          "votes": 118511,
+          "cec_votes": 148211,
+          "cts_votes": 104497,
           "isLeading": true
         },
         {
@@ -319,9 +319,9 @@
           "name": "吳品叡",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 76764,
-          "cec_votes": 57310,
-          "cts_votes": 53588,
+          "votes": 93589,
+          "cec_votes": 117065,
+          "cts_votes": 81226,
           "isLeading": false
         }
       ]
@@ -332,7 +332,7 @@
       "code": "klc",
       "category": "battle",
       "totalPrecincts": 288,
-      "openedPrecincts": 163,
+      "openedPrecincts": 288,
       "candidates": [
         {
           "id": "基隆市-1",
@@ -341,8 +341,8 @@
           "party": "國民黨",
           "color": "kmt",
           "votes": 76621,
-          "cec_votes": 48828,
-          "cts_votes": 83768,
+          "cec_votes": 99915,
+          "cts_votes": 84677,
           "isLeading": true
         },
         {
@@ -352,8 +352,8 @@
           "party": "民進黨",
           "color": "dpp",
           "votes": 73161,
-          "cec_votes": 46796,
-          "cts_votes": 79068,
+          "cec_votes": 92790,
+          "cts_votes": 79791,
           "isLeading": false
         }
       ]
@@ -364,7 +364,7 @@
       "code": "ilh",
       "category": "battle",
       "totalPrecincts": 436,
-      "openedPrecincts": 182,
+      "openedPrecincts": 436,
       "candidates": [
         {
           "id": "宜蘭縣-1",
@@ -372,9 +372,9 @@
           "name": "林國漳",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 98398,
-          "cec_votes": 44728,
-          "cts_votes": 61842,
+          "votes": 102447,
+          "cec_votes": 131828,
+          "cts_votes": 65970,
           "isLeading": true
         },
         {
@@ -383,9 +383,9 @@
           "name": "吳宗憲",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 80461,
-          "cec_votes": 36482,
-          "cts_votes": 48838,
+          "votes": 83311,
+          "cec_votes": 108735,
+          "cts_votes": 53935,
           "isLeading": false
         }
       ]
@@ -396,7 +396,7 @@
       "code": "pth",
       "category": "battle",
       "totalPrecincts": 740,
-      "openedPrecincts": 288,
+      "openedPrecincts": 735,
       "candidates": [
         {
           "id": "屏東縣-1",
@@ -404,9 +404,9 @@
           "name": "周春米",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 133651,
-          "cec_votes": 89022,
-          "cts_votes": 83051,
+          "votes": 148499,
+          "cec_votes": 268305,
+          "cts_votes": 147614,
           "isLeading": true
         },
         {
@@ -415,9 +415,9 @@
           "name": "蘇清泉",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 80076,
-          "cec_votes": 55077,
-          "cts_votes": 51373,
+          "votes": 92509,
+          "cec_votes": 168291,
+          "cts_votes": 91965,
           "isLeading": false
         }
       ]
@@ -428,7 +428,7 @@
       "code": "chh",
       "category": "battle",
       "totalPrecincts": 1087,
-      "openedPrecincts": 369,
+      "openedPrecincts": 1043,
       "candidates": [
         {
           "id": "彰化縣-1",
@@ -437,7 +437,7 @@
           "party": "民進黨",
           "color": "dpp",
           "votes": 177070,
-          "cec_votes": 89065,
+          "cec_votes": 289060,
           "cts_votes": 121983,
           "isLeading": true
         },
@@ -448,7 +448,7 @@
           "party": "國民黨",
           "color": "kmt",
           "votes": 152470,
-          "cec_votes": 78833,
+          "cec_votes": 254679,
           "cts_votes": 107138,
           "isLeading": false
         }
@@ -460,7 +460,7 @@
       "code": "hct",
       "category": "battle",
       "totalPrecincts": 359,
-      "openedPrecincts": 219,
+      "openedPrecincts": 359,
       "candidates": [
         {
           "id": "新竹市-1",
@@ -468,9 +468,9 @@
           "name": "高虹安",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 70495,
-          "cec_votes": 72515,
-          "cts_votes": 78536,
+          "votes": 84320,
+          "cec_votes": 129159,
+          "cts_votes": 83878,
           "isLeading": true
         },
         {
@@ -479,9 +479,9 @@
           "name": "莊競程",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 50084,
-          "cec_votes": 51586,
-          "cts_votes": 52257,
+          "votes": 59457,
+          "cec_votes": 89261,
+          "cts_votes": 59170,
           "isLeading": false
         }
       ]
@@ -492,7 +492,7 @@
       "code": "hch",
       "category": "battle",
       "totalPrecincts": 492,
-      "openedPrecincts": 102,
+      "openedPrecincts": 448,
       "candidates": [
         {
           "id": "新竹縣-1",
@@ -500,8 +500,8 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 111508,
-          "cec_votes": 23150,
+          "votes": 121907,
+          "cec_votes": 153341,
           "cts_votes": 86962,
           "isLeading": true
         },
@@ -511,8 +511,8 @@
           "name": "徐欣瑩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 73905,
-          "cec_votes": 20827,
+          "votes": 83487,
+          "cec_votes": 112043,
           "cts_votes": 64538,
           "isLeading": false
         }
@@ -524,7 +524,7 @@
       "code": "phc",
       "category": "battle",
       "totalPrecincts": 121,
-      "openedPrecincts": 85,
+      "openedPrecincts": 121,
       "candidates": [
         {
           "id": "澎湖縣-1",
@@ -532,8 +532,8 @@
           "name": "陳振中",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 20296,
-          "cec_votes": 12074,
+          "votes": 20319,
+          "cec_votes": 21832,
           "cts_votes": 18133,
           "isLeading": true
         },
@@ -543,8 +543,8 @@
           "name": "吳淑瑾",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 14871,
-          "cec_votes": 9782,
+          "votes": 14878,
+          "cec_votes": 16198,
           "cts_votes": 13551,
           "isLeading": false
         }
@@ -556,7 +556,7 @@
       "code": "hlh",
       "category": "battle",
       "totalPrecincts": 344,
-      "openedPrecincts": 157,
+      "openedPrecincts": 341,
       "candidates": [
         {
           "id": "花蓮縣-1",
@@ -564,9 +564,9 @@
           "name": "游淑貞",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 30985,
-          "cec_votes": 23875,
-          "cts_votes": 22194,
+          "votes": 38229,
+          "cec_votes": 62296,
+          "cts_votes": 38014,
           "isLeading": true
         },
         {
@@ -575,9 +575,9 @@
           "name": "張峻",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 28811,
-          "cec_votes": 23106,
-          "cts_votes": 21486,
+          "votes": 36648,
+          "cec_votes": 61992,
+          "cts_votes": 36377,
           "isLeading": false
         }
       ]
@@ -588,7 +588,7 @@
       "code": "mlh",
       "category": "battle",
       "totalPrecincts": 508,
-      "openedPrecincts": 270,
+      "openedPrecincts": 507,
       "candidates": [
         {
           "id": "苗栗縣-1",
@@ -597,7 +597,7 @@
           "party": "國民黨",
           "color": "kmt",
           "votes": 146281,
-          "cec_votes": 82694,
+          "cec_votes": 176539,
           "cts_votes": 132431,
           "isLeading": true
         },
@@ -608,7 +608,7 @@
           "party": "民進黨",
           "color": "dpp",
           "votes": 88923,
-          "cec_votes": 48313,
+          "cec_votes": 107174,
           "cts_votes": 81134,
           "isLeading": false
         }
@@ -620,7 +620,7 @@
       "code": "lcc",
       "category": "battle",
       "totalPrecincts": 12,
-      "openedPrecincts": 3,
+      "openedPrecincts": 12,
       "candidates": [
         {
           "id": "連江縣-1",
@@ -629,7 +629,7 @@
           "party": "國民黨",
           "color": "kmt",
           "votes": 4273,
-          "cec_votes": 965,
+          "cec_votes": 4494,
           "cts_votes": 4485,
           "isLeading": true
         },
@@ -640,7 +640,7 @@
           "party": "無黨籍",
           "color": "ind",
           "votes": 3077,
-          "cec_votes": 726,
+          "cec_votes": 3211,
           "cts_votes": 3204,
           "isLeading": false
         }
@@ -652,7 +652,7 @@
       "code": "kmc",
       "category": "battle",
       "totalPrecincts": 101,
-      "openedPrecincts": 88,
+      "openedPrecincts": 101,
       "candidates": [
         {
           "id": "金門縣-1",
@@ -660,8 +660,8 @@
           "name": "陳玉珍",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 24431,
-          "cec_votes": 24431,
+          "votes": 28412,
+          "cec_votes": 28750,
           "cts_votes": 28700,
           "isLeading": true
         },
@@ -671,8 +671,8 @@
           "name": "李文良",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 10986,
-          "cec_votes": 10986,
+          "votes": 13053,
+          "cec_votes": 13253,
           "cts_votes": 13125,
           "isLeading": false
         }
@@ -684,7 +684,7 @@
       "code": "ylh",
       "category": "battle",
       "totalPrecincts": 638,
-      "openedPrecincts": 296,
+      "openedPrecincts": 628,
       "candidates": [
         {
           "id": "雲林縣-1",
@@ -692,9 +692,9 @@
           "name": "劉建國",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 67180,
-          "cec_votes": 68564,
-          "cts_votes": 101281,
+          "votes": 109204,
+          "cec_votes": 174384,
+          "cts_votes": 106933,
           "isLeading": true
         },
         {
@@ -703,9 +703,9 @@
           "name": "張嘉郡",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 66152,
-          "cec_votes": 67816,
-          "cts_votes": 100775,
+          "votes": 108603,
+          "cec_votes": 174204,
+          "cts_votes": 106049,
           "isLeading": false
         }
       ]
