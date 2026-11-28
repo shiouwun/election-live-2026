@@ -1,10 +1,10 @@
 {
-  "timestamp": "18:58:05",
+  "timestamp": "18:58:57",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 13431,
   "openedPrecincts": 4950,
-  "totalVotes": 6759876,
+  "totalVotes": 6942701,
   "cities": [
     {
       "id": "台北市",
@@ -46,7 +46,7 @@
           "name": "李四川",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 649245,
+          "votes": 725458,
           "isLeading": true
         },
         {
@@ -55,7 +55,7 @@
           "name": "蘇巧慧",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 610386,
+          "votes": 689437,
           "isLeading": false
         }
       ]
@@ -100,7 +100,7 @@
           "name": "何欣純",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 393001,
+          "votes": 393116,
           "isLeading": true
         },
         {
@@ -109,7 +109,7 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 382210,
+          "votes": 382219,
           "isLeading": false
         }
       ]
@@ -127,7 +127,7 @@
           "name": "陳亭妃",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 287397,
+          "votes": 297236,
           "isLeading": true
         },
         {
@@ -136,7 +136,7 @@
           "name": "謝龍介",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 241326,
+          "votes": 249247,
           "isLeading": false
         }
       ]
@@ -235,7 +235,7 @@
           "name": "鄭朝方",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 100871,
+          "votes": 106031,
           "isLeading": true
         },
         {
@@ -244,7 +244,7 @@
           "name": "徐欣瑩",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 65776,
+          "votes": 69310,
           "isLeading": false
         }
       ]
@@ -559,7 +559,7 @@
           "name": "陳玉珍",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 15072,
+          "votes": 15878,
           "isLeading": true
         },
         {
@@ -568,7 +568,7 @@
           "name": "李文良",
           "party": "無黨籍",
           "color": "ind",
-          "votes": 6934,
+          "votes": 7111,
           "isLeading": false
         }
       ]
