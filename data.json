@@ -1,17 +1,17 @@
 {
-  "timestamp": "17:20:45",
+  "timestamp": "17:21:37",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 102,
-  "totalVotes": 5075477,
+  "openedPrecincts": 110,
+  "totalVotes": 5100564,
   "cities": [
     {
       "id": "台北市",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 2,
+      "openedPrecincts": 3,
       "candidates": [
         {
           "id": "台北市-1",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 373886,
+          "votes": 374355,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 322366,
+          "votes": 323244,
           "isLeading": false
         }
       ]
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 22,
+      "openedPrecincts": 26,
       "candidates": [
         {
           "id": "新北市-1",
@@ -92,7 +92,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 1,
+      "openedPrecincts": 2,
       "candidates": [
         {
           "id": "台中市-1",
@@ -100,7 +100,7 @@
           "name": "何欣純",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 349913,
+          "votes": 351291,
           "isLeading": true
         },
         {
@@ -109,7 +109,7 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 337812,
+          "votes": 349981,
           "isLeading": false
         }
       ]
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 33,
+      "openedPrecincts": 34,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 19,
+      "openedPrecincts": 20,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -352,7 +352,7 @@
           "name": "劉建國",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 31601,
+          "votes": 31702,
           "isLeading": false
         }
       ]
@@ -370,7 +370,7 @@
           "name": "王美惠",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 25671,
+          "votes": 29993,
           "isLeading": true
         },
         {
@@ -379,7 +379,7 @@
           "name": "張啓楷",
           "party": "民眾黨",
           "color": "tpp",
-          "votes": 20091,
+          "votes": 25671,
           "isLeading": false
         }
       ]
@@ -514,7 +514,7 @@
           "name": "吳秀華",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 18263,
+          "votes": 18449,
           "isLeading": true
         },
         {
@@ -523,7 +523,7 @@
           "name": "陳瑩",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 12377,
+          "votes": 12381,
           "isLeading": false
         }
       ]
