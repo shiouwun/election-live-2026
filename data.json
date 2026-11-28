@@ -1,17 +1,17 @@
 {
-  "timestamp": "17:47:52",
+  "timestamp": "17:48:44",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 581,
-  "totalVotes": 5637567,
+  "openedPrecincts": 603,
+  "totalVotes": 5637644,
   "cities": [
     {
       "id": "台北市",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 27,
+      "openedPrecincts": 28,
       "candidates": [
         {
           "id": "台北市-1",
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 96,
+      "openedPrecincts": 98,
       "candidates": [
         {
           "id": "新北市-1",
@@ -65,7 +65,7 @@
       "name": "桃園市",
       "category": "six",
       "totalPrecincts": 1479,
-      "openedPrecincts": 28,
+      "openedPrecincts": 29,
       "candidates": [
         {
           "id": "桃園市-1",
@@ -92,7 +92,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 49,
+      "openedPrecincts": 50,
       "candidates": [
         {
           "id": "台中市-1",
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 149,
+      "openedPrecincts": 153,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 141,
+      "openedPrecincts": 151,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -227,7 +227,7 @@
       "name": "新竹縣",
       "category": "battle",
       "totalPrecincts": 492,
-      "openedPrecincts": 0,
+      "openedPrecincts": 1,
       "candidates": [
         {
           "id": "新竹縣-1",
@@ -533,7 +533,7 @@
       "name": "澎湖縣",
       "category": "battle",
       "totalPrecincts": 121,
-      "openedPrecincts": 20,
+      "openedPrecincts": 22,
       "candidates": [
         {
           "id": "澎湖縣-1",
@@ -541,7 +541,7 @@
           "name": "陳振中",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 11479,
+          "votes": 11529,
           "isLeading": true
         },
         {
@@ -550,7 +550,7 @@
           "name": "吳淑瑾",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 8330,
+          "votes": 8357,
           "isLeading": false
         }
       ]
