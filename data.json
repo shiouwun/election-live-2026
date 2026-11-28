@@ -1,17 +1,17 @@
 {
-  "timestamp": "18:03:53",
+  "timestamp": "18:04:46",
   "source": "聯合新聞網 2026九合一大選開票實況（快照即時擷取）",
   "snapshot_image": "udn_snapshot.png",
   "totalPrecincts": 18248,
-  "openedPrecincts": 1317,
-  "totalVotes": 5741718,
+  "openedPrecincts": 1377,
+  "totalVotes": 5745379,
   "cities": [
     {
       "id": "台北市",
       "name": "台北市",
       "category": "six",
       "totalPrecincts": 1790,
-      "openedPrecincts": 93,
+      "openedPrecincts": 97,
       "candidates": [
         {
           "id": "台北市-1",
@@ -19,7 +19,7 @@
           "name": "蔣萬安",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 384046,
+          "votes": 384052,
           "isLeading": true
         },
         {
@@ -28,7 +28,7 @@
           "name": "沈伯洋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 337205,
+          "votes": 337222,
           "isLeading": false
         }
       ]
@@ -38,7 +38,7 @@
       "name": "新北市",
       "category": "six",
       "totalPrecincts": 2728,
-      "openedPrecincts": 183,
+      "openedPrecincts": 192,
       "candidates": [
         {
           "id": "新北市-1",
@@ -65,7 +65,7 @@
       "name": "桃園市",
       "category": "six",
       "totalPrecincts": 1479,
-      "openedPrecincts": 85,
+      "openedPrecincts": 93,
       "candidates": [
         {
           "id": "桃園市-1",
@@ -92,7 +92,7 @@
       "name": "台中市",
       "category": "six",
       "totalPrecincts": 1980,
-      "openedPrecincts": 124,
+      "openedPrecincts": 128,
       "candidates": [
         {
           "id": "台中市-1",
@@ -100,7 +100,7 @@
           "name": "何欣純",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 389003,
+          "votes": 389512,
           "isLeading": true
         },
         {
@@ -109,7 +109,7 @@
           "name": "江啟臣",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 370981,
+          "votes": 371081,
           "isLeading": false
         }
       ]
@@ -119,7 +119,7 @@
       "name": "台南市",
       "category": "six",
       "totalPrecincts": 1563,
-      "openedPrecincts": 284,
+      "openedPrecincts": 292,
       "candidates": [
         {
           "id": "台南市-1",
@@ -146,7 +146,7 @@
       "name": "高雄市",
       "category": "six",
       "totalPrecincts": 2089,
-      "openedPrecincts": 320,
+      "openedPrecincts": 337,
       "candidates": [
         {
           "id": "高雄市-1",
@@ -181,7 +181,7 @@
           "name": "謝國樑",
           "party": "國民黨",
           "color": "kmt",
-          "votes": 49912,
+          "votes": 51253,
           "isLeading": true
         },
         {
@@ -190,7 +190,7 @@
           "name": "童子瑋",
           "party": "民進黨",
           "color": "dpp",
-          "votes": 48077,
+          "votes": 49765,
           "isLeading": false
         }
       ]
@@ -254,7 +254,7 @@
       "name": "苗栗縣",
       "category": "battle",
       "totalPrecincts": 508,
-      "openedPrecincts": 19,
+      "openedPrecincts": 20,
       "candidates": [
         {
           "id": "苗栗縣-1",
@@ -281,7 +281,7 @@
       "name": "彰化縣",
       "category": "battle",
       "totalPrecincts": 1087,
-      "openedPrecincts": 8,
+      "openedPrecincts": 9,
       "candidates": [
         {
           "id": "彰化縣-1",
@@ -308,7 +308,7 @@
       "name": "南投縣",
       "category": "battle",
       "totalPrecincts": 496,
-      "openedPrecincts": 22,
+      "openedPrecincts": 24,
       "candidates": [
         {
           "id": "南投縣-1",
@@ -389,7 +389,7 @@
       "name": "嘉義縣",
       "category": "battle",
       "totalPrecincts": 540,
-      "openedPrecincts": 34,
+      "openedPrecincts": 36,
       "candidates": [
         {
           "id": "嘉義縣-1",
@@ -443,7 +443,7 @@
       "name": "宜蘭縣",
       "category": "battle",
       "totalPrecincts": 436,
-      "openedPrecincts": 10,
+      "openedPrecincts": 11,
       "candidates": [
         {
           "id": "宜蘭縣-1",
@@ -506,7 +506,7 @@
       "name": "台東縣",
       "category": "battle",
       "totalPrecincts": 236,
-      "openedPrecincts": 3,
+      "openedPrecincts": 4,
       "candidates": [
         {
           "id": "台東縣-1",
@@ -533,7 +533,7 @@
       "name": "澎湖縣",
       "category": "battle",
       "totalPrecincts": 121,
-      "openedPrecincts": 28,
+      "openedPrecincts": 29,
       "candidates": [
         {
           "id": "澎湖縣-1",
@@ -560,7 +560,7 @@
       "name": "金門縣",
       "category": "battle",
       "totalPrecincts": 101,
-      "openedPrecincts": 11,
+      "openedPrecincts": 12,
       "candidates": [
         {
           "id": "金門縣-1",
