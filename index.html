@@ -230,7 +230,7 @@
           </button>
           <button onclick="setFilter('corruption')" id="tab-corruption" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5 whitespace-nowrap">
             <span>⚖️ 政黨廉政與貪瀆清單</span>
-            <span class="text-[10px] px-1.5 py-0.2 bg-rose-900/60 text-rose-300 rounded-full font-mono border border-rose-700/40">50案/198人</span>
+            <span class="text-[10px] px-1.5 py-0.2 bg-rose-900/60 text-rose-300 rounded-full font-mono border border-rose-700/40">46人/198人</span>
           </button>
         </div>
 
@@ -1298,13 +1298,15 @@
           }
           if (corruptionStatusFilter !== 'all') {
             const st = c.status || '';
+            if (corruptionStatusFilter === 'active' && c.isActivePolitics !== true && c.isActivePolitics !== 'suspended' && c.isActivePolitics !== 'party') return false;
+            if (corruptionStatusFilter === 'currentOffice' && c.isActivePolitics !== true) return false;
             if (corruptionStatusFilter === 'final' && !(st.includes('定讞') && !st.includes('無罪'))) return false;
             if (corruptionStatusFilter === 'trial' && !(st.includes('審') || st.includes('上訴'))) return false;
             if (corruptionStatusFilter === 'indicted' && !st.includes('起訴')) return false;
-            if (corruptionStatusFilter === 'acquitted' && !(st.includes('無罪') || st.includes('緩刑'))) return false;
+            if (corruptionStatusFilter === 'probation' && !(st.includes('緩刑') || st.includes('執行完畢'))) return false;
           }
           if (corruptionSearchQuery) {
-            const hay = `${c.name} ${c.party} ${c.role} ${c.city} ${c.category} ${c.caseTitle} ${c.amount} ${c.status} ${c.sentence} ${c.summary}`.toLowerCase();
+            const hay = `${c.name} ${c.party} ${c.role} ${c.city} ${c.politicsNote || ''} ${c.category} ${c.caseTitle} ${c.amount} ${c.status} ${c.sentence} ${c.summary}`.toLowerCase();
             if (!hay.includes(corruptionSearchQuery)) return false;
           }
           return true;
@@ -1332,8 +1334,12 @@
             ? 'text-rose-400'
             : (totWan > 0 ? 'text-amber-300' : 'text-slate-400');
 
+          const polBadge = c.isActivePolitics === true
+            ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-700/60'
+            : (c.isActivePolitics ? 'bg-amber-950/80 text-amber-300 border border-amber-700/60' : 'bg-slate-900 text-slate-400 border border-slate-700/70');
+
           return `
-            <div class="bg-slate-950/90 border border-slate-800 hover:border-slate-700 rounded-xl p-3.5 flex flex-col justify-between gap-2 transition">
+            <div class="bg-slate-950/90 border ${c.isActivePolitics === true ? 'border-emerald-800/50' : 'border-slate-800'} hover:border-slate-700 rounded-xl p-3.5 flex flex-col justify-between gap-2 transition">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
@@ -1341,7 +1347,9 @@
                     <span class="text-[11px] px-1.5 py-0.5 rounded font-mono ${pStyle.badge}">${pStyle.icon} ${escHtml(c.party)}</span>
                     <span class="text-[10px] px-1.5 py-0.5 rounded border font-mono ${sClass}">${escHtml(c.status)}</span>
                   </div>
-                  <div class="text-xs text-slate-400 mt-1 truncate">${escHtml(c.role)} ‧ ${escHtml(c.city)}</div>
+                  <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                    <span class="text-[11px] px-2 py-0.5 rounded font-mono ${polBadge}">${escHtml(c.politicsNote || '')}</span>
+                  </div>
                 </div>
                 <div class="text-right shrink-0">
                   <div class="text-sm sm:text-base font-bold font-mono ${amountColor}">${amountDisplay}</div>
@@ -1350,6 +1358,7 @@
               </div>
 
               <div id="major-detail-${idx}" class="hidden pt-2 mt-1 border-t border-slate-800/80 space-y-1.5 text-xs">
+                <div class="text-slate-400">${escHtml(c.role)} ‧ ${escHtml(c.city)}</div>
                 <div class="text-slate-200 font-semibold">${escHtml(c.caseTitle)} <span class="text-sky-400 font-mono text-[11px]">[${escHtml(c.category)}]</span></div>
                 <div><span class="text-slate-400">金額明細：</span><span class="text-amber-300 font-mono">${escHtml(c.amount)}</span></div>
                 <div><span class="text-slate-400">司法進度：</span><span class="text-slate-200">${escHtml(c.sentence)}</span></div>
@@ -1486,9 +1495,9 @@
               <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-mono font-bold">共 ${pt.totalCases} 案</span>
             </div>
             <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
-              <span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/50">定讞/緩刑 ${pt.convictedCases}</span>
-              <span class="px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/50">審理/起訴 ${pt.pendingCases}</span>
-              <span class="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/50">無罪 ${pt.acquittedCases}</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-700/50">🟢 現任公職 ${pt.activePoliticsCount || 0}</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/50">定讞 ${pt.convictedCases}</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/50">審理 ${pt.pendingCases}</span>
             </div>
             <div class="space-y-1 text-xs font-mono pt-1">
               <div class="flex justify-between"><span class="text-slate-400">定讞所得：</span><span class="text-rose-400 font-bold">${fmtWan(pt.confirmedWan)}</span></div>
@@ -1532,10 +1541,12 @@
       const statusOptions = corruptionSubView === 'major'
         ? [
             { id: 'all', label: '全部狀態' },
+            { id: 'currentOffice', label: '🟢 僅看現任公職' },
+            { id: 'active', label: '🟠 含停職／政壇活躍' },
             { id: 'final', label: '判刑定讞' },
             { id: 'trial', label: '一/二審及更審中' },
             { id: 'indicted', label: '起訴審理中' },
-            { id: 'acquitted', label: '無罪 / 緩刑' },
+            { id: 'probation', label: '緩刑 / 執行完畢' },
           ]
         : [
             { id: 'all', label: '全部紀錄' },
@@ -1638,7 +1649,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-800">
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="setCorruptionSubView('major')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${corruptionSubView === 'major' ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                🏛️ 重大司法／貪瀆指標案（${majorCount} 案）
+                🏛️ 指標人物總金額（${majorCount} 人）
               </button>
               <button onclick="setCorruptionSubView('candidates')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${corruptionSubView === 'candidates' ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📋 2026 參選人完整紀錄清單（${candCount} 人）
