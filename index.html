@@ -1434,9 +1434,42 @@
       if (!container || !corruptionData) return;
 
       const offYears = (corruptionData.officialStats && corruptionData.officialStats.years) || [];
+      const partyMajorTotals = corruptionData.partyMajorTotals || [];
+      const grandTotals = corruptionData.grandTotals || {};
       const civic = corruptionData.civic2026Stats || {};
       const majorCount = (corruptionData.majorCases || []).length;
       const candCount = (corruptionData.candidates2026 || []).length;
+
+      function fmtWan(wan) {
+        if (!wan || wan <= 0) return '0 元';
+        if (wan >= 10000) return `約 ${(wan / 10000).toFixed(2)} 億元`;
+        return `${formatNumber(wan)} 萬元`;
+      }
+
+      const majorTotalsCardsHtml = partyMajorTotals.map(pt => {
+        const sty = getCorruptionPartyBadge(pt.party);
+        const totalAllWan = (pt.confirmedWan || 0) + (pt.fineWan || 0) + (pt.pendingWan || 0);
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+              <span class="font-bold text-sm text-white">${sty.icon} ${escHtml(pt.party)}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-mono font-bold">共 ${pt.totalCases} 案</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+              <span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 border border-rose-800/50">定讞/緩刑 ${pt.convictedCases}</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/50">審理/起訴 ${pt.pendingCases}</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/50">無罪 ${pt.acquittedCases}</span>
+            </div>
+            <div class="space-y-1 text-xs font-mono pt-1">
+              <div class="flex justify-between"><span class="text-slate-400">定讞所得：</span><span class="text-rose-400 font-bold">${fmtWan(pt.confirmedWan)}</span></div>
+              ${pt.fineWan > 0 ? `<div class="flex justify-between"><span class="text-slate-400">定讞罰金：</span><span class="text-rose-300 font-bold">${fmtWan(pt.fineWan)}</span></div>` : ''}
+              <div class="flex justify-between"><span class="text-slate-400">審理/起訴涉額：</span><span class="text-amber-300 font-bold">${fmtWan(pt.pendingWan)}</span></div>
+              <div class="flex justify-between border-t border-slate-800/80 pt-1"><span class="text-slate-300">合計規模：</span><span class="text-white font-bold">${fmtWan(totalAllWan)}</span></div>
+              ${pt.confirmedWan !== pt.corruptionConfirmedWan ? `<div class="text-[10px] text-slate-500">純貪瀆定讞 ${fmtWan(pt.corruptionConfirmedWan)}（已扣除證交法炒股案）</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
 
       const partyCardsHtml = (civic.parties || []).filter(p => p.count > 0 || ['中國國民黨', '民主進步黨', '台灣民眾黨', '無黨籍'].includes(p.label)).map(p => {
         const sty = getCorruptionPartyBadge(p.label);
@@ -1512,6 +1545,36 @@
                 ${y.officialsAndReps ? `<div class="text-[10px] text-slate-400 font-mono mt-1">公務員/民代 ${y.officialsAndReps} 人</div>` : ''}
               </div>
             `).join('')}
+          </div>
+        </div>
+
+        <!-- 1.5 重大指標案件各政黨總數與金額彙總 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">💰</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">重大司法案件各政黨總案數與金額統計（${grandTotals.totalCases || majorCount} 案去重核計）</h2>
+                <p class="text-xs text-slate-400">全表定讞所得 <strong class="text-rose-400">${fmtWan(grandTotals.confirmedWan)}</strong> ＋ 定讞罰金 <strong class="text-rose-300">${fmtWan(grandTotals.fineWan)}</strong> ＋ 審理/起訴涉額 <strong class="text-amber-300">${fmtWan(grandTotals.pendingWan)}</strong>（已排除木可/眾望共犯重複加總；一審/二審無罪案不計入）</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 bg-rose-950 text-rose-300 border border-rose-800/50 rounded-full font-mono self-start sm:self-auto">跨政黨去重統計</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            ${majorTotalsCardsHtml}
+          </div>
+
+          <div class="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-emerald-300 flex items-center gap-1.5">
+              <span>📌</span>
+              <span>陳水扁家族「海角七億」與各案金額精算拆解</span>
+            </div>
+            <div class="text-slate-300 leading-relaxed">
+              • <strong>「海角七億」由來</strong>：2008 年查出陳致中、黃睿靚於瑞士美林銀行等海外帳戶藏匿約 <strong class="text-amber-300">2,100 萬美元（約合新台幣 7 億元）</strong>遭凍結（多案賄款混洗後之海外資金），2010 年匯回台灣抵償部分沒收與罰金。<br>
+              • <strong>已確定追繳（逾 11 億元）</strong>：法務部／檢方統計扁家定讞<strong>犯罪所得約 6.95 億元 ＋ 確定罰金 4.5 億元（扁 2.5 億、珍 2 億）</strong>（含龍潭購地約 4 億 / 1,198 萬美元、陳敏薰 1,000 萬、元大併復華 2 億、南港展覽館吳淑珍 220 萬美元約 7,200 萬），已追討入庫逾 11 億元（扁個人涉約 5.47 億）。<br>
+              • <strong>停審／海外凍結／除罪免訴</strong>：二次金改國泰併世華 <strong>3 億元</strong>等停審查扣海外資產尚有<strong class="text-amber-300">近 7 億元</strong>；國務機要費 <strong>1 億 415 萬元</strong>於 2022 年《會計法》修法後判決免訴。
+            </div>
           </div>
         </div>
 
