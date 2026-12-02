@@ -228,6 +228,10 @@
             <span>🏛️ 全台議員 (919席/221區)</span>
             <span class="text-[10px] px-1.5 py-0.2 bg-amber-900/60 text-amber-300 rounded-full font-mono border border-amber-700/40">22縣市</span>
           </button>
+          <button onclick="setFilter('corruption')" id="tab-corruption" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5 whitespace-nowrap">
+            <span>⚖️ 政黨廉政與貪瀆清單</span>
+            <span class="text-[10px] px-1.5 py-0.2 bg-rose-900/60 text-rose-300 rounded-full font-mono border border-rose-700/40">50案/198人</span>
+          </button>
         </div>
 
         <!-- 鄉鎮市區搜尋輸入框 -->
@@ -269,6 +273,11 @@
     <!-- 全台縣市議員專區 (Council Section) -->
     <div id="councilSection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4 space-y-4">
       <div id="councilContainer" class="space-y-4"></div>
+    </div>
+
+    <!-- 政黨廉政與司法貪瀆清單專區 (Corruption & Judicial List Section) -->
+    <div id="corruptionSection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4 space-y-4">
+      <div id="corruptionContainer" class="space-y-4"></div>
     </div>
 
     <!-- 縣市開票卡片網格 (City Election Cards Grid) -->
@@ -379,6 +388,14 @@
 
       fetchLiveUpdates(true);
       startLiveEngines();
+
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const initTab = sp.get('tab');
+        if (initTab && ['six', 'focus', 'all', 'map', 'history', 'council', 'corruption'].includes(initTab)) {
+          setFilter(initTab);
+        }
+      } catch (e) {}
     }
 
     function setFilter(filter) {
@@ -395,11 +412,13 @@
       const cardsGrid = document.getElementById('cardsGrid');
       const historySection = document.getElementById('historySection');
       const councilSection = document.getElementById('councilSection');
+      const corruptionSection = document.getElementById('corruptionSection');
 
       if (mapSection) mapSection.classList.add('hidden');
       if (cardsGrid) cardsGrid.classList.add('hidden');
       if (historySection) historySection.classList.add('hidden');
       if (councilSection) councilSection.classList.add('hidden');
+      if (corruptionSection) corruptionSection.classList.add('hidden');
 
       if (filter === 'map') {
         if (mapSection) mapSection.classList.remove('hidden');
@@ -411,6 +430,9 @@
       } else if (filter === 'council') {
         if (councilSection) councilSection.classList.remove('hidden');
         fetchCouncilData();
+      } else if (filter === 'corruption') {
+        if (corruptionSection) corruptionSection.classList.remove('hidden');
+        fetchCorruptionData();
       } else {
         if (cardsGrid) cardsGrid.classList.remove('hidden');
         renderCards();
@@ -1167,6 +1189,387 @@
       `;
 
       container.innerHTML = html;
+    }
+
+    // === 政黨廉政與司法貪瀆清單模組 ===
+    let corruptionData = null;
+    let corruptionSubView = 'major'; // 'major' | 'candidates'
+    let corruptionPartyFilter = 'all';
+    let corruptionStatusFilter = 'all';
+    let corruptionSearchQuery = '';
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function fetchCorruptionData() {
+      const container = document.getElementById('corruptionContainer');
+      if (!corruptionData) {
+        if (container) {
+          container.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">⏳ 正在載入全台政黨貪瀆與 2026 候選人司法清單...</div>`;
+        }
+        try {
+          const res = await fetch(`corruption_data.json?t=${Date.now()}`);
+          if (res.ok) {
+            corruptionData = await res.json();
+          }
+        } catch (e) {
+          console.error("fetchCorruptionData error", e);
+        }
+      }
+      renderCorruption();
+    }
+
+    function setCorruptionSubView(view) {
+      corruptionSubView = view;
+      corruptionStatusFilter = 'all';
+      renderCorruption();
+    }
+
+    function setCorruptionParty(party) {
+      corruptionPartyFilter = party;
+      renderCorruption();
+    }
+
+    function setCorruptionStatus(status) {
+      corruptionStatusFilter = status;
+      renderCorruption();
+    }
+
+    function handleCorruptionSearch(val) {
+      corruptionSearchQuery = val.trim().toLowerCase();
+      renderCorruptionListOnly();
+    }
+
+    function getCorruptionPartyBadge(party) {
+      const map = {
+        "國民黨": { badge: "bg-blue-950 text-blue-300 border border-blue-800/50", icon: "🔵", bar: "bg-blue-500" },
+        "中國國民黨": { badge: "bg-blue-950 text-blue-300 border border-blue-800/50", icon: "🔵", bar: "bg-blue-500" },
+        "民進黨": { badge: "bg-emerald-950 text-emerald-300 border border-emerald-800/50", icon: "🟢", bar: "bg-emerald-500" },
+        "民主進步黨": { badge: "bg-emerald-950 text-emerald-300 border border-emerald-800/50", icon: "🟢", bar: "bg-emerald-500" },
+        "民眾黨": { badge: "bg-cyan-950 text-cyan-300 border border-cyan-800/50", icon: "🩵", bar: "bg-cyan-500" },
+        "台灣民眾黨": { badge: "bg-cyan-950 text-cyan-300 border border-cyan-800/50", icon: "🩵", bar: "bg-cyan-500" },
+        "無黨籍": { badge: "bg-purple-950 text-purple-300 border border-purple-800/50", icon: "🟣", bar: "bg-purple-500" },
+        "新黨": { badge: "bg-amber-950 text-amber-300 border border-amber-800/50", icon: "🟡", bar: "bg-amber-500" },
+        "親民黨": { badge: "bg-orange-950 text-orange-300 border border-orange-800/50", icon: "🟠", bar: "bg-orange-500" },
+      };
+      return map[party] || { badge: "bg-slate-800 text-slate-300 border border-slate-700", icon: "⚪", bar: "bg-slate-500" };
+    }
+
+    function getStatusBadgeClass(status) {
+      if (!status) return "bg-slate-800 text-slate-300 border-slate-700";
+      if (status.includes("定讞") && !status.includes("無罪")) return "bg-rose-950 text-rose-300 border-rose-700/60";
+      if (status.includes("無罪") || status.includes("緩刑")) return "bg-emerald-950 text-emerald-300 border-emerald-700/60";
+      if (status.includes("判刑") || status.includes("更審") || status.includes("上訴")) return "bg-amber-950 text-amber-300 border-amber-700/60";
+      return "bg-sky-950 text-sky-300 border-sky-700/60";
+    }
+
+    function renderCorruptionListOnly() {
+      const listEl = document.getElementById('corruptionListBody');
+      const countEl = document.getElementById('corruptionResultCount');
+      if (!listEl || !corruptionData) return;
+
+      if (corruptionSubView === 'major') {
+        const cases = (corruptionData.majorCases || []).filter(c => {
+          if (corruptionPartyFilter !== 'all') {
+            if (corruptionPartyFilter === '其他') {
+              if (['國民黨', '民進黨', '民眾黨', '無黨籍'].includes(c.party)) return false;
+            } else if (c.party !== corruptionPartyFilter) {
+              return false;
+            }
+          }
+          if (corruptionStatusFilter !== 'all') {
+            const st = c.status || '';
+            if (corruptionStatusFilter === 'final' && !(st.includes('定讞') && !st.includes('無罪'))) return false;
+            if (corruptionStatusFilter === 'trial' && !(st.includes('審') || st.includes('上訴'))) return false;
+            if (corruptionStatusFilter === 'indicted' && !st.includes('起訴')) return false;
+            if (corruptionStatusFilter === 'acquitted' && !(st.includes('無罪') || st.includes('緩刑'))) return false;
+          }
+          if (corruptionSearchQuery) {
+            const hay = `${c.name} ${c.party} ${c.role} ${c.city} ${c.category} ${c.caseTitle} ${c.amount} ${c.status} ${c.sentence} ${c.summary}`.toLowerCase();
+            if (!hay.includes(corruptionSearchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (countEl) countEl.innerText = `共篩選出 ${cases.length} 筆重大案件`;
+
+        if (cases.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full bg-slate-950 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">🔍 查無符合條件的重大司法案件</div>`;
+          return;
+        }
+
+        listEl.innerHTML = cases.map(c => {
+          const pStyle = getCorruptionPartyBadge(c.party);
+          const sClass = getStatusBadgeClass(c.status);
+          return `
+            <div class="bg-slate-950/90 border border-slate-800 hover:border-slate-700 rounded-xl p-4 flex flex-col justify-between gap-2.5 transition">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-base font-bold text-white">${escHtml(c.name)}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-md font-mono ${pStyle.badge}">${pStyle.icon} ${escHtml(c.party)}</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">${escHtml(c.city)}</span>
+                  </div>
+                  <span class="text-[11px] px-2 py-0.5 rounded border font-mono font-semibold ${sClass}">${escHtml(c.status)}</span>
+                </div>
+                <div class="text-xs text-slate-400 mt-2">${escHtml(c.role)} ‧ <span class="text-sky-400 font-mono">${escHtml(c.category)}</span></div>
+                <div class="text-sm font-semibold text-slate-100 mt-1">${escHtml(c.caseTitle)}</div>
+                <div class="mt-2 bg-slate-900/90 border border-slate-800/80 rounded-lg p-2.5 space-y-1 text-xs">
+                  <div><span class="text-slate-400">涉案金額：</span><span class="text-amber-300 font-mono font-semibold">${escHtml(c.amount)}</span></div>
+                  <div><span class="text-slate-400">司法進度：</span><span class="text-slate-200">${escHtml(c.sentence)}</span></div>
+                </div>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed">${escHtml(c.summary)}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const list = (corruptionData.candidates2026 || []).filter(c => {
+          if (corruptionPartyFilter !== 'all') {
+            if (corruptionPartyFilter === '其他') {
+              if (['國民黨', '民進黨', '民眾黨', '無黨籍'].includes(c.party)) return false;
+            } else if (c.party !== corruptionPartyFilter) {
+              return false;
+            }
+          }
+          if (corruptionStatusFilter !== 'all') {
+            const tags = c.tags || [];
+            const offensesText = (c.records || []).map(r => r.offense).join(' ');
+            if (corruptionStatusFilter === 'elected' && !c.elected) return false;
+            if (corruptionStatusFilter === 'criminal' && !c.hasCriminalRecord) return false;
+            if (corruptionStatusFilter === 'corruption' && !(offensesText.includes('貪污') || offensesText.includes('助理') || offensesText.includes('圖利') || offensesText.includes('賄'))) return false;
+            if (corruptionStatusFilter === 'indicted' && !tags.includes('起訴')) return false;
+            if (corruptionStatusFilter === 'invalid' && !(tags.includes('當選無效') || (c.electionInvalidityRecords && c.electionInvalidityRecords.length > 0))) return false;
+            if (corruptionStatusFilter === 'family' && !(c.familyRecords && c.familyRecords.length > 0)) return false;
+          }
+          if (corruptionSearchQuery) {
+            const recText = (c.records || []).map(r => `${r.offense} ${r.sentence} ${r.status} ${r.caseNo}`).join(' ');
+            const invText = (c.electionInvalidityRecords || []).map(r => `${r.offense} ${r.sentence}`).join(' ');
+            const famText = (c.familyRecords || []).map(r => `${r.person} ${r.offense}`).join(' ');
+            const hay = `${c.name} ${c.party} ${c.city} ${c.district} ${c.level} ${(c.tags || []).join(' ')} ${recText} ${invText} ${famText}`.toLowerCase();
+            if (!hay.includes(corruptionSearchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (countEl) countEl.innerText = `共篩選出 ${list.length} 位 2026 參選人`;
+
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full bg-slate-950 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">🔍 查無符合條件的 2026 參選人紀錄</div>`;
+          return;
+        }
+
+        listEl.innerHTML = list.map(c => {
+          const pStyle = getCorruptionPartyBadge(c.party);
+          const tagBadges = (c.tags || []).map(t => {
+            let cls = "bg-slate-800 text-slate-300 border-slate-700";
+            if (t === "刑事犯罪") cls = "bg-rose-950 text-rose-300 border-rose-800/60";
+            else if (t === "起訴") cls = "bg-amber-950 text-amber-300 border-amber-800/60";
+            else if (t === "當選無效") cls = "bg-purple-950 text-purple-300 border-purple-800/60";
+            else if (t === "酒駕") cls = "bg-orange-950 text-orange-300 border-orange-800/60";
+            return `<span class="text-[10px] px-1.5 py-0.5 rounded border font-mono ${cls}">${escHtml(t)}</span>`;
+          }).join('');
+
+          const recHtml = (c.records || []).map(r => {
+            const linkBtn = r.judgmentUrl
+              ? `<a href="${escHtml(r.judgmentUrl)}" target="_blank" rel="noopener" class="text-[10px] text-sky-400 hover:underline font-mono">裁判書 ↗</a>`
+              : (r.sourceUrl ? `<a href="${escHtml(r.sourceUrl)}" target="_blank" rel="noopener" class="text-[10px] text-sky-400 hover:underline font-mono">報導來源 ↗</a>` : '');
+            return `
+              <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5 text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-amber-300">[${escHtml(r.recordType || '紀錄')}] ${escHtml(r.status || '')}</span>
+                  ${linkBtn}
+                </div>
+                <div class="text-slate-100 font-medium">${escHtml(r.offense)}</div>
+                ${r.sentence ? `<div class="text-slate-400">結果：${escHtml(r.sentence)}</div>` : ''}
+                ${r.caseNo ? `<div class="text-[10px] text-slate-500 font-mono">${escHtml(r.caseNo)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          const invHtml = (c.electionInvalidityRecords || []).map(r => `
+            <div class="bg-purple-950/30 border border-purple-800/40 rounded-lg p-2.5 text-xs space-y-1">
+              <div class="font-semibold text-purple-300">[民事當選無效] ${escHtml(r.offense)}</div>
+              ${r.sentence ? `<div class="text-slate-300">${escHtml(r.sentence)}</div>` : ''}
+            </div>
+          `).join('');
+
+          const famHtml = (c.familyRecords || []).map(r => `
+            <div class="bg-slate-900/70 border border-slate-700/60 rounded-lg p-2.5 text-xs space-y-1">
+              <div class="font-semibold text-slate-200">[家族接棒 ‧ ${escHtml(r.relation)}] ${escHtml(r.person)}</div>
+              <div class="text-slate-400">${escHtml(r.offense)} ${r.sentence ? '｜' + escHtml(r.sentence) : ''}</div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="bg-slate-950/90 border ${c.elected ? 'border-emerald-700/40' : 'border-slate-800'} rounded-xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-base font-bold text-white">${escHtml(c.name)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md font-mono ${pStyle.badge}">${pStyle.icon} ${escHtml(c.party)}</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">${escHtml(c.city)} ${escHtml(c.district)} (${escHtml(c.level)})</span>
+                  ${c.incumbent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-mono">現任</span>' : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${c.elected
+                    ? `<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-mono font-bold">✅ 2026 當選 (${formatNumber(c.votes)} 票)</span>`
+                    : `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 font-mono">未當選 (${formatNumber(c.votes)} 票)</span>`}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">${tagBadges}</div>
+              <div class="space-y-2">${recHtml}${invHtml}${famHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderCorruption() {
+      const container = document.getElementById('corruptionContainer');
+      if (!container || !corruptionData) return;
+
+      const offYears = (corruptionData.officialStats && corruptionData.officialStats.years) || [];
+      const civic = corruptionData.civic2026Stats || {};
+      const majorCount = (corruptionData.majorCases || []).length;
+      const candCount = (corruptionData.candidates2026 || []).length;
+
+      const partyCardsHtml = (civic.parties || []).filter(p => p.count > 0 || ['中國國民黨', '民主進步黨', '台灣民眾黨', '無黨籍'].includes(p.label)).map(p => {
+        const sty = getCorruptionPartyBadge(p.label);
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold text-slate-200">${sty.icon} ${escHtml(p.label)}</span>
+              <span class="font-mono font-bold text-rose-400">${p.count} 人</span>
+            </div>
+            <div class="text-[11px] text-slate-400 font-mono">母體 ${p.registered} 人 ‧ 占比 <strong class="text-white">${p.percentage}%</strong></div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div class="${sty.bar} h-full rounded-full" style="width: ${Math.min(100, parseFloat(p.percentage) * 3)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const topOffHtml = (civic.top10Offenses || []).slice(0, 8).map(o => `
+        <div class="flex items-center justify-between bg-slate-950/80 border border-slate-800/80 rounded-lg px-3 py-2 text-xs">
+          <span class="text-slate-200"><span class="text-sky-400 font-mono mr-1.5">#${o.rank}</span>${escHtml(o.label)}</span>
+          <span class="font-mono font-bold text-amber-300">${o.count} 人</span>
+        </div>
+      `).join('');
+
+      const partyBtns = ['all', '國民黨', '民進黨', '民眾黨', '無黨籍', '其他'].map(p => {
+        const active = corruptionPartyFilter === p;
+        return `<button onclick="setCorruptionParty('${p}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${active ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${p === 'all' ? '全部政黨' : p}</button>`;
+      }).join('');
+
+      const statusOptions = corruptionSubView === 'major'
+        ? [
+            { id: 'all', label: '全部狀態' },
+            { id: 'final', label: '判刑定讞' },
+            { id: 'trial', label: '一/二審及更審中' },
+            { id: 'indicted', label: '起訴審理中' },
+            { id: 'acquitted', label: '無罪 / 緩刑' },
+          ]
+        : [
+            { id: 'all', label: '全部紀錄' },
+            { id: 'elected', label: '僅看 2026 當選人' },
+            { id: 'corruption', label: '貪污 / 助理費 / 賄選' },
+            { id: 'criminal', label: '有罪刑事犯罪' },
+            { id: 'indicted', label: '起訴中' },
+            { id: 'invalid', label: '民事當選無效' },
+            { id: 'family', label: '家族接棒' },
+          ];
+
+      const statusBtns = statusOptions.map(s => {
+        const active = corruptionStatusFilter === s.id;
+        return `<button onclick="setCorruptionStatus('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${active ? 'bg-rose-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}">${s.label}</button>`;
+      }).join('');
+
+      container.innerHTML = `
+        <!-- 1. 官方全國貪瀆統計卡片 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">⚖️</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">法務部廉政署全國貪瀆案件起訴統計（109–113 年）</h2>
+                <p class="text-xs text-slate-400">${escHtml((corruptionData.officialStats && corruptionData.officialStats.note) || '')}</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800/50 rounded-full font-mono self-start sm:self-auto">官方全國總量</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            ${offYears.map(y => `
+              <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+                <div class="text-xs font-mono text-sky-400 font-bold">${y.rocYear} 年（${y.year}）</div>
+                <div class="text-base sm:text-lg font-bold font-mono text-white mt-1">${y.cases} 件 / ${formatNumber(y.people)} 人</div>
+                <div class="text-xs font-mono text-amber-300 mt-0.5">${escHtml(y.amountText)}</div>
+                ${y.convictionRate ? `<div class="text-[10px] text-emerald-400 font-mono mt-1">定罪率 ${y.convictionRate}</div>` : ''}
+                ${y.officialsAndReps ? `<div class="text-[10px] text-slate-400 font-mono mt-1">公務員/民代 ${y.officialsAndReps} 人</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 2. 2026 九合一參選人刑事紀錄跨黨派統計 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">📊</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">2026 九合一參選人司法／刑事紀錄跨黨派統計（圖鑑資料庫）</h2>
+                <p class="text-xs text-slate-400">議員具刑事紀錄共 <strong class="text-rose-400">${civic.councilCriminalTotal || 133} 人</strong>（其中 <strong class="text-emerald-400">${civic.councilCriminalElected || 76} 人當選</strong>）；圖鑑總收錄含縣市長/當選無效/家族接棒共 <strong class="text-white">${candCount} 人</strong></p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 bg-sky-950 text-sky-300 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">CC BY 4.0 台灣前進陣線</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+            ${partyCardsHtml}
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-300 mb-2">📌 2026 參選人涉案類型排行（Top 8）</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${topOffHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 互動清單查詢專區 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setCorruptionSubView('major')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${corruptionSubView === 'major' ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🏛️ 重大司法／貪瀆指標案（${majorCount} 案）
+              </button>
+              <button onclick="setCorruptionSubView('candidates')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${corruptionSubView === 'candidates' ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                📋 2026 參選人完整紀錄清單（${candCount} 人）
+              </button>
+            </div>
+            <div class="relative w-full md:w-72">
+              <input type="text" oninput="handleCorruptionSearch(this.value)" value="${escHtml(corruptionSearchQuery)}" placeholder="🔍 搜尋姓名、縣市、案名、助理費..."
+                class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">${partyBtns}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">${statusBtns}</div>
+              <div id="corruptionResultCount" class="text-xs font-mono text-sky-400 font-semibold"></div>
+            </div>
+          </div>
+
+          <div id="corruptionListBody" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      `;
+
+      renderCorruptionListOnly();
     }
 
   </script>
