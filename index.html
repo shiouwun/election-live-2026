@@ -232,6 +232,10 @@
             <span>⚖️ 政黨廉政與貪瀆清單</span>
             <span class="text-[10px] px-1.5 py-0.2 bg-rose-900/60 text-rose-300 rounded-full font-mono border border-rose-700/40">46人/198人</span>
           </button>
+          <button onclick="setFilter('ccw')" id="tab-ccw" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🏛️ 立委問政評鑑</span>
+            <span class="text-[10px] px-1.5 py-0.2 bg-sky-900/60 text-sky-300 rounded-full font-mono border border-sky-700/40">114人次</span>
+          </button>
         </div>
 
         <!-- 鄉鎮市區搜尋輸入框 -->
@@ -278,6 +282,11 @@
     <!-- 政黨廉政與司法貪瀆清單專區 (Corruption & Judicial List Section) -->
     <div id="corruptionSection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4 space-y-4">
       <div id="corruptionContainer" class="space-y-4"></div>
+    </div>
+
+    <!-- 公督盟立委出席/質詢/審查評鑑專區 (CCW Session 49 Section) -->
+    <div id="ccwSection" class="hidden max-w-6xl w-full mx-auto px-4 pt-4 space-y-4">
+      <div id="ccwContainer" class="space-y-4"></div>
     </div>
 
     <!-- 縣市開票卡片網格 (City Election Cards Grid) -->
@@ -392,7 +401,7 @@
       try {
         const sp = new URLSearchParams(window.location.search);
         const initTab = sp.get('tab');
-        if (initTab && ['six', 'focus', 'all', 'map', 'history', 'council', 'corruption'].includes(initTab)) {
+        if (initTab && ['six', 'focus', 'all', 'map', 'history', 'council', 'corruption', 'ccw'].includes(initTab)) {
           setFilter(initTab);
         }
       } catch (e) {}
@@ -413,12 +422,14 @@
       const historySection = document.getElementById('historySection');
       const councilSection = document.getElementById('councilSection');
       const corruptionSection = document.getElementById('corruptionSection');
+      const ccwSection = document.getElementById('ccwSection');
 
       if (mapSection) mapSection.classList.add('hidden');
       if (cardsGrid) cardsGrid.classList.add('hidden');
       if (historySection) historySection.classList.add('hidden');
       if (councilSection) councilSection.classList.add('hidden');
       if (corruptionSection) corruptionSection.classList.add('hidden');
+      if (ccwSection) ccwSection.classList.add('hidden');
 
       if (filter === 'map') {
         if (mapSection) mapSection.classList.remove('hidden');
@@ -433,6 +444,9 @@
       } else if (filter === 'corruption') {
         if (corruptionSection) corruptionSection.classList.remove('hidden');
         fetchCorruptionData();
+      } else if (filter === 'ccw') {
+        if (ccwSection) ccwSection.classList.remove('hidden');
+        fetchCcwData();
       } else {
         if (cardsGrid) cardsGrid.classList.remove('hidden');
         renderCards();
@@ -1674,6 +1688,221 @@
       `;
 
       renderCorruptionListOnly();
+    }
+
+    // === 公督盟第11屆第5會期 立委出席/質詢/審查評鑑模組 ===
+    let ccwData = null;
+    let ccwPartyFilter = 'all';
+    let ccwGradeFilter = 'all';
+    let ccwSortKey = 'composite'; // 'composite' | 'plenary' | 'comm' | 'interp' | 'review'
+    let ccwSearchQuery = '';
+
+    async function fetchCcwData() {
+      const container = document.getElementById('ccwContainer');
+      if (!ccwData) {
+        if (container) {
+          container.innerHTML = `<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">⏳ 正在載入公督盟第 11 屆第 5 會期全體 114 人次問政統計...</div>`;
+        }
+        try {
+          const res = await fetch(`ccw_data.json?t=${Date.now()}`);
+          if (res.ok) ccwData = await res.json();
+        } catch (e) {
+          console.error("fetchCcwData error", e);
+        }
+      }
+      renderCcw();
+    }
+
+    function setCcwParty(party) { ccwPartyFilter = party; renderCcw(); }
+    function setCcwGrade(grade) { ccwGradeFilter = grade; renderCcw(); }
+    function setCcwSort(sortKey) { ccwSortKey = sortKey; renderCcw(); }
+    function handleCcwSearch(val) { ccwSearchQuery = val.trim().toLowerCase(); renderCcwListOnly(); }
+
+    function renderCcwListOnly() {
+      const listEl = document.getElementById('ccwListBody');
+      const countEl = document.getElementById('ccwResultCount');
+      if (!listEl || !ccwData) return;
+
+      const rows = (ccwData.legislators || []).filter(x => {
+        if (ccwPartyFilter !== 'all' && x.party !== ccwPartyFilter) return false;
+        if (ccwGradeFilter === 'excellent' && x.grade !== '優秀立委') return false;
+        if (ccwGradeFilter === 'watch' && x.grade !== '待觀察立委') return false;
+        if (ccwGradeFilter === 'sunshine' && !x.sunshineDisclosed) return false;
+        if (ccwSearchQuery) {
+          const hay = `${x.name} ${x.party} ${x.committee} ${x.grade} ${x.note || ''}`.toLowerCase();
+          if (!hay.includes(ccwSearchQuery)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (ccwSortKey === 'plenary') return (b.plenaryExact - a.plenaryExact) || (a.rank - b.rank);
+        if (ccwSortKey === 'comm') return (b.commExact - a.commExact) || (a.rank - b.rank);
+        if (ccwSortKey === 'interp') return (b.interpExact - a.interpExact) || (a.rank - b.rank);
+        if (ccwSortKey === 'review') return (b.reviewExact - a.reviewExact) || (a.rank - b.rank);
+        return a.rank - b.rank;
+      });
+
+      if (countEl) countEl.innerText = `共篩選出 ${rows.length} 位（依${ccwSortKey === 'composite' ? '綜合均分' : (ccwSortKey === 'plenary' ? '院會出席' : (ccwSortKey === 'comm' ? '委員會出席' : (ccwSortKey === 'interp' ? '口頭質詢' : '審查發言')))}排序）`;
+
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full bg-slate-950 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">🔍 查無符合條件的立委</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.map((x, idx) => {
+        const sty = getCorruptionPartyBadge(x.party);
+        let gradeBadge = '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">一般</span>';
+        if (x.grade === '優秀立委') gradeBadge = '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-mono font-bold">🏆 優秀立委</span>';
+        else if (x.grade === '待觀察立委') gradeBadge = '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700/60 font-mono font-bold">⚠️ 待觀察</span>';
+
+        return `
+          <div class="bg-slate-950/90 border ${x.grade === '優秀立委' ? 'border-emerald-700/40' : (x.grade === '待觀察立委' ? 'border-rose-700/50' : 'border-slate-800')} rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-mono text-slate-500">#${idx + 1}</span>
+                <span class="text-base font-bold text-white">${escHtml(x.name)}</span>
+                <span class="text-[11px] px-1.5 py-0.5 rounded font-mono ${sty.badge}">${sty.icon} ${escHtml(x.party)}</span>
+                ${gradeBadge}
+                ${x.sunshineDisclosed ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 font-mono">☀️ 陽光揭露</span>' : ''}
+              </div>
+              <a href="${escHtml(x.url)}" target="_blank" rel="noopener" class="text-xs font-mono font-bold text-sky-400 hover:underline shrink-0">均 ${x.compositeScore}% ↗</a>
+            </div>
+            <div class="text-[11px] text-slate-400">${escHtml(x.committee)}${x.note ? ` ‧ <span class="text-amber-300">${escHtml(x.note)}</span>` : ''}</div>
+            <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-mono pt-1">
+              <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800/80">
+                <div class="text-[10px] text-slate-400">院會出席</div>
+                <div class="font-bold text-white">${x.plenaryPct}%</div>
+                <div class="text-[10px] text-slate-500">${x.plenaryActual}/${x.plenaryTotal}</div>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800/80">
+                <div class="text-[10px] text-slate-400">委員會</div>
+                <div class="font-bold text-sky-300">${x.commPct}%</div>
+                <div class="text-[10px] text-slate-500">${x.commActual}/${x.commTotal}</div>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800/80">
+                <div class="text-[10px] text-slate-400">口頭質詢</div>
+                <div class="font-bold ${x.interpPct < 50 ? 'text-rose-400' : 'text-emerald-400'}">${x.interpPct}%</div>
+                <div class="text-[10px] text-slate-500">${x.interpOral}/${x.interpTotal} 書${x.interpWritten}</div>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-1.5 border border-slate-800/80">
+                <div class="text-[10px] text-slate-400">審查發言</div>
+                <div class="font-bold ${x.reviewPct < 30 ? 'text-amber-300' : 'text-emerald-300'}">${x.reviewPct}%</div>
+                <div class="text-[10px] text-slate-500">${x.reviewActual}/${x.reviewTotal}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCcw() {
+      const container = document.getElementById('ccwContainer');
+      if (!container || !ccwData) return;
+
+      const subs = ccwData.partySubtotals || [];
+      const gtAll = ccwData.grandTotalAll || {};
+      const gtEx = ccwData.grandTotalExcludingSpeakers || {};
+
+      const subCards = subs.map(s => {
+        const sty = getCorruptionPartyBadge(s.party);
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+              <span class="font-bold text-sm text-white">${sty.icon} ${escHtml(s.party)}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-mono">${s.count} 人次</span>
+            </div>
+            <div class="flex flex-wrap gap-1 text-[10px] font-mono">
+              <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/50">🏆 優秀 ${s.excellentCount}</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800/50">⚠️ 待觀察 ${s.watchCount}</span>
+              <span class="px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50">☀️ 陽光 ${s.sunshineCount}</span>
+            </div>
+            <div class="space-y-1 text-xs font-mono pt-1">
+              <div class="flex justify-between"><span class="text-slate-400">院會出席：</span><span class="text-white font-bold">${s.plenaryPct}% (${s.plenaryActual}/${s.plenaryTotal})</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">委員會出席：</span><span class="text-sky-300 font-bold">${s.commPct}% (${s.commActual}/${s.commTotal})</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">口頭質詢率：</span><span class="text-emerald-400 font-bold">${s.interpPct}% (書面${s.interpWritten})</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">審查參與率：</span><span class="text-amber-300 font-bold">${s.reviewPct}% (${s.reviewActual}/${s.reviewTotal})</span></div>
+              ${s.excludingSpeakers ? `<div class="text-[10px] text-slate-400 border-t border-slate-800/80 pt-1">不含正副院長(${s.excludingSpeakers.count}席)：委${s.excludingSpeakers.commPct}%｜質${s.excludingSpeakers.interpPct}%｜審${s.excludingSpeakers.reviewPct}%</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const partyBtns = ['all', '民進黨', '國民黨', '民眾黨', '無黨籍'].map(p => {
+        const active = ccwPartyFilter === p;
+        return `<button onclick="setCcwParty('${p}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${active ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${p === 'all' ? '全部政黨' : p}</button>`;
+      }).join('');
+
+      const gradeBtns = [
+        { id: 'all', label: '全體 114 人次' },
+        { id: 'excellent', label: '🏆 優秀立委 (30)' },
+        { id: 'watch', label: '⚠️ 待觀察 (4)' },
+        { id: 'sunshine', label: '☀️ 陽光資訊揭露 (45)' },
+      ].map(g => {
+        const active = ccwGradeFilter === g.id;
+        return `<button onclick="setCcwGrade('${g.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${active ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}">${g.label}</button>`;
+      }).join('');
+
+      const sortBtns = [
+        { id: 'composite', label: '綜合均分' },
+        { id: 'plenary', label: '院會出席' },
+        { id: 'comm', label: '委員會出席' },
+        { id: 'interp', label: '口頭質詢' },
+        { id: 'review', label: '審查參與' },
+      ].map(s => {
+        const active = ccwSortKey === s.id;
+        return `<button onclick="setCcwSort('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${active ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'}">依${s.label}</button>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏛️</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">公督盟 ${escHtml(ccwData.session)} 黨派小計與全院總計</h2>
+                <p class="text-xs text-slate-400">區間：${escHtml(ccwData.period)}（2026-10-07 公布）‧ ${escHtml(ccwData.note)}</p>
+              </div>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 bg-sky-950 text-sky-300 border border-sky-800/50 rounded-full font-mono self-start sm:self-auto">ccw.org.tw 官網數據</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${subCards}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+            <div class="bg-slate-950/90 border border-sky-800/50 rounded-xl p-3">
+              <div class="font-bold text-sky-300 mb-1">📌 ${escHtml(gtAll.party)}</div>
+              <div class="text-slate-200">院會 ${gtAll.plenaryPct}% (${gtAll.plenaryActual}/${gtAll.plenaryTotal}) ｜ 委員會 ${gtAll.commPct}% (${gtAll.commActual}/${gtAll.commTotal}) ｜ 口頭質詢 ${gtAll.interpPct}% (書面${gtAll.interpWritten}) ｜ 審查 ${gtAll.reviewPct}% (${gtAll.reviewActual}/${gtAll.reviewTotal})</div>
+            </div>
+            <div class="bg-slate-950/90 border border-emerald-800/50 rounded-xl p-3">
+              <div class="font-bold text-emerald-300 mb-1">📌 ${escHtml(gtEx.party)}</div>
+              <div class="text-slate-200">院會 ${gtEx.plenaryPct}% (${gtEx.plenaryActual}/${gtEx.plenaryTotal}) ｜ 委員會 ${gtEx.commPct}% (${gtEx.commActual}/${gtEx.commTotal}) ｜ 口頭質詢 ${gtEx.interpPct}% (書面${gtEx.interpWritten}) ｜ 審查 ${gtEx.reviewPct}% (${gtEx.reviewActual}/${gtEx.reviewTotal})</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div class="flex flex-wrap items-center gap-1.5">${partyBtns}</div>
+            <div class="relative w-full md:w-72">
+              <input type="text" oninput="handleCcwSearch(this.value)" value="${escHtml(ccwSearchQuery)}" placeholder="🔍 搜尋立委姓名、委員會..."
+                class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">${gradeBtns}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">${sortBtns}</div>
+              <div id="ccwResultCount" class="text-xs font-mono text-sky-400 font-semibold"></div>
+            </div>
+          </div>
+
+          <div id="ccwListBody" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      `;
+
+      renderCcwListOnly();
     }
 
   </script>
